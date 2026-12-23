@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Pull request: Antonio Granata</title>
+<meta name="claude:search" content="Il CV di Antonio Granata scritto come una pull request: descrizione, commit per ogni esperienza, file modificati con le righe tolte e aggiunte, controlli e un pulsante per approvare che mostra i contatti. Pagina bianca e gialla, pensata per chi legge codice. Curriculum, resume, code review.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Il CV di Antonio Granata come pull request: modifiche, controlli, revisione.">
+<link rel="stylesheet" href="../stile.css">
+<style>
+@font-face{font-family:Archivo;src:url(../font/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+.testata{background:var(--giallo);padding:18px max(2.5vw,18px,calc((100vw - 1060px)/2 + 2.5vw)) clamp(30px,4vw,52px)}
+.testata a{font-weight:600;display:inline-block;padding:10px 0}
+.testata h1{font-size:clamp(36px,6.4vw,92px);padding:clamp(24px,4vw,56px) 0 0;line-height:.95;white-space:normal;max-width:14ch;letter-spacing:-.035em;font-stretch:118%}
+.testata p{margin-top:24px;font-size:clamp(17px,1.5vw,20px);max-width:62ch}
+.stato{background:var(--ink);color:#fff;font-weight:700;padding:3px 10px;margin-right:6px}
+.stato.unita{background:var(--blu)}
+main{max-width:1060px;margin:auto;padding:clamp(40px,5vw,72px) max(2.5vw,18px)}
+section+section{margin-top:clamp(52px,6vw,88px)}
+main h2{font-size:clamp(27px,3.2vw,42px)}
+.detto{border:2px solid var(--ink);margin-top:20px}
+.detto header{background:#efede6;border-bottom:2px solid var(--ink);padding:10px 18px;font-weight:700}
+.detto>div{padding:18px;max-width:68ch}
+.detto p+p{margin-top:12px}
+.commit{margin-top:20px;border-top:2px solid var(--ink)}
+.commit li{display:grid;gap:2px 28px;padding:16px 0;border-bottom:2px solid var(--ink)}
+.commit time{font:700 16px/1.6 var(--mono)}
+.commit b{font-size:20px;line-height:1.3}
+@media(min-width:720px){.commit li{grid-template-columns:130px minmax(0,1fr)}.commit p{grid-column:2}}
+.file{border:2px solid var(--ink);margin-top:20px}
+.file h3{font:700 16px/1.4 var(--mono);background:#efede6;border-bottom:2px solid var(--ink);padding:10px 16px;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;letter-spacing:0}
+.file ol{font:400 15px/1.6 var(--mono);padding:6px 0}
+.file li{padding:3px 16px 3px 38px;position:relative;overflow-wrap:anywhere}
+.file li::before{position:absolute;left:16px;font-weight:700}
+.file .piu{background:#d8f3dc}.file .piu::before{content:"+"}
+.file .meno{background:#ffdeda}.file .meno::before{content:"-"}
+.nota2{margin:0 16px 14px;padding:14px 16px;background:var(--giallo);font:400 16px/1.5 Archivo,sans-serif}
+.controlli{margin-top:20px;border:2px solid var(--ink)}
+.controlli li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:13px 16px;align-items:start}
+.controlli li+li{border-top:2px solid var(--riga)}
+.controlli svg{width:24px;height:24px;margin-top:1px}
+.controlli b{display:block;line-height:1.35}
+.unisci{background:var(--blu);color:#fff;padding:clamp(24px,4vw,48px)}
+.unisci h2{max-width:none}
+.unisci p{margin-top:12px;max-width:56ch}
+.unisci button{background:var(--giallo);color:var(--ink);font-size:20px;min-height:58px;padding:0 28px;margin-top:22px}
+.unisci button:hover{background:#fff}
+.unisci :focus-visible{outline-color:#fff}
+.unisci .posta{font-size:clamp(20px,4.4vw,48px)}
+footer{max-width:1060px;margin:auto;padding:0 max(2.5vw,18px) 56px}
+</style>
+</head>
+<body>
+<header class="testata">
+  <a href="../index.html">Torna al CV con l'hub 3D</a>
+  <h1>Aggiungi Antonio Granata al team</h1>
+  <p><span class="stato" id="stato">Aperta</span> Quattro esperienze da unire da <code>antonio-granata</code> a <code>la-tua-azienda</code>.</p>
+</header>
+<main>
+<section>
+  <h2>Descrizione</h2>
+  <div class="detto"><header>Antonio Granata, Napoli</header><div>
+    <p>Aggiunge uno sviluppatore Power BI che conosce il magazzino da dentro e sa far lavorare squadre di agenti AI.</p>
+    <p>Undici anni di logistica e produzione, poi i dati, adesso report, custom visual e gli strumenti con cui più agenti scrivono codice sullo stesso progetto senza scontrarsi.</p>
+    <p><strong>Come provarla:</strong> un colloquio e un vostro file Excel disordinato.</p>
+  </div></div>
+</section>
+
+<section>
+  <h2>Commit</h2>
+  <ol class="commit">
+    <li><time>2012-2020</time><b>Coordinatore Logistica, Kermes S.r.l.</b><p>Gestionale aziendale su Excel, piani di lavoro su Excel e MySQL, smistamento della logistica clienti.</p></li>
+    <li><time>2020-2023</time><b>Responsabile Produzione, Kermes S.r.l.</b><p>Accettazione ordini, dati di clienti e fornitori, gestione del team, prime interfacce in Power BI.</p></li>
+    <li><time>2023-2024</time><b>Data Analyst, Academy EPICODE</b><p>Power BI, SQL, Python, Looker. In mezzo, le certificazioni Google Data Analytics e Power BI Data Analyst.</p></li>
+    <li><time>Dal 2025</time><b>Sviluppatore Power BI, Maurelli Distribuzione S.p.A.</b><p>Dashboard, modellazione e pulizia dei dati, custom visual in HTML e CSS, distribuzione della reportistica.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>File modificati</h2>
+  <div class="file"><h3>competenze.yml</h3><ol>
+    <li class="meno">power_bi: 95%</li><li class="meno">excel: 92%</li><li class="meno">ui_ux: 72%</li><li class="meno">mysql: 70%</li><li class="meno">python: 65%</li><li class="meno">looker: 58%</li></ol>
+    <p class="nota2"><strong>Il revisore chiede modifiche.</strong> Una percentuale non si può verificare. Scrivi dove l'hai usato.</p><ol>
+    <li class="piu">power_bi: report e modelli in Maurelli, dal 2025</li><li class="piu">excel: gestionale aziendale in Kermes, dal 2012</li><li class="piu">ui_ux: revisione dei report in Maurelli, 17 widget in Officina</li><li class="piu">sql: MySQL in Kermes, DuckDB in Nexus</li><li class="piu">python: Agent Mesh e Nexus</li><li class="piu">looker: prova finale EPICODE, pubblica</li></ol></div>
+  <div class="file"><h3>agenti.md <span>file nuovo</span></h3><ol>
+    <li class="piu">Agent Mesh: più agenti sullo stesso progetto, ognuno nella sua copia isolata</li>
+    <li class="piu">Chi scrive il codice non lo approva: lo rivede un agente diverso</li>
+    <li class="piu">Si unisce solo ciò che passa i test; il ramo principale non si tocca</li>
+    <li class="piu">Costo dello stesso lavoro: da 0,802 a 0,062 dollari, con lo stesso esito</li>
+    <li class="piu">Se il lavoro è tutto collegato, meglio un agente solo: misurato, e ora lo sceglie il sistema</li>
+    <li class="piu">Nexus: l'AI propone il piano, il motore calcola. Il modello non vede i valori</li></ol></div>
+</section>
+
+<section>
+  <h2>Controlli</h2>
+  <ul class="controlli" id="controlli"></ul>
+  <p class="nota" style="margin-top:14px">I numeri vengono dai repository dei progetti, che sono privati. Benchmark piccolo, ottobre 2026, costi a listino.</p>
+</section>
+
+<section class="unisci" id="unisci" aria-live="polite">
+  <h2>Nessun conflitto con il ramo principale</h2>
+  <p>Un avviso, nessun errore. Manca solo la tua approvazione.</p>
+  <button id="approva">Approva e unisci</button>
+</section>
+</main>
+<footer><p class="nota">Una pull request per modo di dire: non c'è nessun repository dietro il pulsante, solo i miei contatti. <a href="mailto:ant.granata93@gmail.com">ant.granata93@gmail.com</a>, <a href="../Antonio-Granata-CV-IT.pdf">CV in PDF</a>.</p></footer>
+<script>
+{
+  const ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#1b2cff"/><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3"/></svg>', no = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#ffca0a"/><path d="M12 5v9M12 16.5v3" stroke="#17140c" stroke-width="3"/></svg>';
+  document.querySelector('#controlli').innerHTML = [
+    [ok, '3.041 test superati in Agent Mesh', 'Suite completa sul ramo principale, 26 ottobre 2026.'],
+    [ok, 'Oltre 3.500 test in Hybrid BI Map', 'Mappe, planimetrie e magazzino in 2D e 3D.'],
+    [ok, 'Oltre 1.000 test in Nexus', 'Tentativi di prompt injection rifiutati.'],
+    [ok, 'Undici anni in un reparto vero', 'Ordini, spedizioni, produzione, persone.'],
+    [no, 'Avviso: inglese B1', 'Livello dichiarato. Per riunioni tutte in inglese può non bastare.'],
+  ].map(([i, a, b]) => `<li>${i}<div><b>${a}</b>${b}</div></li>`).join('');
+  document.querySelector('#approva').onclick = () => {
+    const s = document.querySelector('#stato'); s.textContent = 'Unita'; s.classList.add('unita');
+    document.querySelector('#unisci').innerHTML = '<h2 tabindex="-1">Unita. Adesso il colloquio.</h2><a class="posta" href="mailto:ant.granata93@gmail.com">ant.granata93@gmail.com</a><div class="vie"><a href="tel:+393885690111">+39 388 569 0111</a><a href="https://www.linkedin.com/in/antonio-granata-36bb1b2aa">LinkedIn</a><a href="https://github.com/Antonio-G9">GitHub</a></div>';
+    document.querySelector('#unisci h2').focus();
+  };
+}
+</script>
+</body>
+</html>
