@@ -143,7 +143,11 @@ aside p{color:var(--grigio)}
  .recapiti{gap:0 12pt}
  .colonne{grid-template-columns:114mm 1fr;gap:9mm}
  .corpo section+section,aside section+section{margin-top:9pt}.corpo .voce{margin-top:4.8pt}
+ .voce:has(.dove){display:grid;grid-template-columns:auto 1fr auto;column-gap:7pt;align-items:baseline}.voce:has(.dove) .capo{display:contents}.voce .dove{grid-area:1/2}.voce:has(.dove) .quando{grid-area:1/3}.voce:has(.dove) ul{grid-column:1/-1}
  aside .riga{font-size:9.3pt;line-height:1.34;margin-top:4.4pt}aside section+section{margin-top:11pt!important}
  .riga.su,.riga.su::before{transform:none!important}.riga.su::before{display:none}
+ /* niente elementi posizionati: nel PDF finirebbero in coda e un lettore automatico staccherebbe le righe dalla loro azienda */
+ h1{position:static;letter-spacing:-.012em;word-spacing:.05em}.corpo ul li,.riga.su{position:static}.corpo ul li::after{display:none}
+ .corpo ul li::before,.corpo ul li.riga.su::before{content:"";display:inline-block;position:static;width:5px;height:5px;margin:0 9px 0 -14px;vertical-align:.2em;background:var(--verde);filter:none}
  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }

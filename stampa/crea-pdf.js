@@ -10,7 +10,7 @@ const { pathToFileURL } = require('url');
     await p.evaluate(() => document.fonts.ready); await p.emulateMedia({ media: 'print' });
     const mm = await p.evaluate(() => Math.max(...[...document.querySelectorAll('.colonne section:last-child > :last-child')].map(e => e.getBoundingClientRect().bottom)) / 96 * 25.4);
     console.log(`${l}: contenuto fino a ${mm.toFixed(0)} mm su 297`);
-    await p.pdf({ path: resolve(__dirname, '..', `Antonio-Granata-CV-${l.toUpperCase()}.pdf`), printBackground: true, preferCSSPageSize: true });
+    await p.pdf({ path: resolve(__dirname, '..', `Antonio-Granata-CV-${l.toUpperCase()}.pdf`), printBackground: true, preferCSSPageSize: true, tagged: true });
   }));
   await b.close();
 })();
