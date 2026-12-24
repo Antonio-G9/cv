@@ -3,192 +3,171 @@
 <head>
 <meta charset="utf-8">
 <title>Antonio Granata, CV</title>
-<meta name="claude:search" content="CV interattivo di Antonio Granata, sviluppatore Power BI che coordina squadre di agenti AI. In apertura un hub logistico 3D giallo dove i pacchi sono pezzi del CV; chi legge mette un requisito sul nastro e vede se nel CV c'è la prova. Sotto: livello agentico, progetti, esperienza, competenze, contatti. Curriculum, resume, portfolio.">
+<meta name="claude:search" content="Curriculum interattivo di una persona che sviluppa report Power BI e coordina squadre di agenti AI. Sembra un normale CV su un foglio A4 bianco appoggiato su un tappetino da taglio verde; ogni esperienza e ogni progetto si alza dalla carta come in un libro pop-up in 3D. Si può incollare un annuncio di lavoro e vedere quali righe lo dimostrano, girare il foglio in inglese, stampare o scaricare il PDF.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Sviluppatore Power BI a Napoli. Undici anni di logistica, oggi anche squadre di agenti AI che scrivono, provano e rivedono codice.">
-<meta name="author" content="Antonio Granata">
-<meta name="theme-color" content="#ffca0a">
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Antonio Granata, sviluppatore Power BI e agenti AI">
-<meta property="og:description" content="Metti un requisito sul nastro: il CV risponde con una prova, o lo rimanda indietro.">
+<meta name="description" content="Antonio Granata, sviluppatore Power BI. Coordina squadre di agenti AI. Un CV normale, finché non lo sollevi.">
+<meta name="theme-color" content="#0f5a49">
+<meta property="og:title" content="Antonio Granata, CV">
+<meta property="og:description" content="Un CV normale, finché non lo sollevi.">
 <meta property="og:image" content="https://antonio-g9.github.io/cv/asset/anteprima.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffca0a'/%3E%3Cpath d='M5 11l11-5 11 5v11l-11 5-11-5z' fill='%231b2cff'/%3E%3Cpath d='M5 11l11 5 11-5-11-5z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f5a49'/%3E%3Cpath d='M4 15L28 5 20 27l-5-8z' fill='%23fff'/%3E%3Cpath d='M28 5L15 19l5 8z' fill='%23c9d8d2'/%3E%3C/svg%3E">
+<link rel="preload" href="font/schibsted.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stile.css">
 </head>
 <body>
+<canvas id="tavolo" aria-hidden="true"></canvas>
 
-<header class="apertura">
-  <nav aria-label="Sezioni">
-    <a href="#agenti">Livello agentico</a><a href="#lavori">Lavori</a><a href="#esperienza">Esperienza</a><a href="#competenze">Competenze</a><a href="#contatti">Contatti</a>
-    <a href="Antonio-Granata-CV-IT.pdf">Scarica il PDF</a>
-  </nav>
-  <h1>Antonio Granata</h1>
-  <div class="palco">
-    <p class="chi">Sviluppatore Power BI. Per undici anni ho coordinato merci e persone. Oggi coordino anche squadre di agenti AI che scrivono codice, lo provano e se lo rivedono a vicenda.</p>
-    <div class="scena">
-      <img src="asset/hub.webp" width="1440" height="700" alt="Hub logistico: un pianificatore divide un obiettivo in pacchi, tre bracci blu li lavorano su nastri separati, dei varchi li provano, un revisore nero li accetta o li rimanda indietro, e quelli buoni finiscono su un pallet.">
-      <canvas id="hub" aria-hidden="true"></canvas>
-    </div>
-    <div class="banco">
-      <form id="banco">
-        <label for="requisito">Metti un requisito sul nastro</label>
-        <div><input id="requisito" name="requisito" maxlength="40" autocomplete="off" placeholder="Per esempio: Power BI"><button>Prova</button></div>
-      </form>
-      <div class="prove" id="esempi"></div>
-      <p id="esito" role="status">Il revisore cerca la prova nel CV. Se non c'è, il pacco torna indietro.</p>
-    </div>
-    <div class="adesso"><button id="pausa" type="button" hidden>Ferma</button><p id="adesso">È il processo con cui faccio lavorare gli agenti: pianifica, lavora, prova, rivede, unisce.</p></div>
-  </div>
-</header>
+<div class="scena" id="scena">
+<main class="foglio" id="foglio">
+  <header>
+    <h1 id="nome">Antonio Granata</h1>
+    <p class="ruolo" data-t="ruolo">Sviluppatore Power BI. Coordino squadre di agenti AI.</p>
+    <ul class="recapiti">
+      <li class="riga" id="r-napoli" data-t="citta">Napoli</li>
+      <li><a href="tel:+393885690111">+39 388 569 0111</a></li>
+      <li><a href="mailto:ant.granata93@gmail.com">ant.granata93@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/antonio-granata-36bb1b2aa">LinkedIn</a></li>
+      <li><a href="https://github.com/Antonio-G9">github.com/Antonio-G9</a></li>
+      <li class="solo-stampa"><a href="https://antonio-g9.github.io/cv/">antonio-g9.github.io/cv</a></li>
+    </ul>
+  </header>
 
-<main>
-<section class="fascia agenti" id="agenti">
-  <div class="dentro">
-    <div class="testa">
-      <h2>Con gli agenti AI sono al quinto gradino di cinque</h2>
-      <p class="intro">Ogni gradino ha accanto la prova che lo regge.</p>
-    </div>
-    <ol class="scala">
-      <li><h3>Chiedo</h3><p>Un assistente scrive una misura DAX o una query. Io la leggo, la correggo, la uso.</p><strong>Il punto di partenza.</strong></li>
-      <li><h3>Affido</h3><p>Un agente prende un compito intero: ramo suo, test, documenti, consegna.</p><strong>46 pull request unite nel progetto Nexus.</strong></li>
-      <li><h3>Coordino</h3><p>Claude Code e Codex lavorano sullo stesso progetto senza pestarsi i piedi. Chi scrive il codice non lo approva: lo rivede un agente diverso.</p><strong>Regola scritta nei miei repository.</strong></li>
-      <li><h3>Costruisco gli strumenti</h3><p>Quando coordinare a mano non bastava più, ho fatto nascere Agent Mesh: compiti, avvisi di collisione, messaggi e prove condivisi fra agenti.</p><strong>Circa 40 strumenti MCP, 90 pull request unite, 3.041 test superati.</strong></li>
-      <li><h3>Misuro e decido</h3><p>So quanto costa una squadra di agenti, quanto ci mette e quando conviene non usarla.</p><p>Le scelte restano mie: gli agenti propongono, io approvo.</p><strong>Costo per lavoro ridotto del 92% a parità di risultato. E un caso, misurato, in cui un agente solo batte la squadra.</strong></li>
+  <section class="profilo">
+    <h2 data-t="profilo">Profilo</h2>
+    <p data-t="profilo-testo">Undici anni fra logistica e produzione, poi i dati. Oggi sviluppo report e custom visual Power BI in azienda e, nei progetti personali, dirigo più agenti AI che scrivono codice, lo provano e se lo rivedono a vicenda. Le decisioni e l'approvazione finale restano mie.</p>
+  </section>
+
+  <section class="voce livello" data-modello="livello">
+    <div class="capo"><h2 data-t="livello">Livello agentico</h2></div>
+    <ol>
+      <li class="riga" id="r-chiedo"><h3 data-t="p1">Chiedo</h3><p data-t="p1t">Un assistente scrive, io leggo, correggo e uso.</p></li>
+      <li class="riga" id="r-affido"><h3 data-t="p2">Affido</h3><p data-t="p2t">Compiti interi a un agente: 46 pull request unite in Nexus.</p></li>
+      <li class="riga" id="r-coordino"><h3 data-t="p3">Coordino</h3><p data-t="p3t">Claude Code e Codex sullo stesso progetto. Chi scrive non si approva da solo.</p></li>
+      <li class="riga" id="r-costruisco"><h3 data-t="p4">Costruisco</h3><p data-t="p4t">Agent Mesh: circa 40 strumenti MCP, 90 pull request unite, 3.041 test superati.</p></li>
+      <li class="riga" id="r-misuro"><h3 data-t="p5">Misuro</h3><p data-t="p5t">Stesso lavoro, costo ridotto del 92% su un piccolo benchmark. So anche quando basta un agente solo.</p></li>
     </ol>
-    <p class="nota">La scala è mia. I numeri vengono dai repository dei progetti, che sono privati.</p>
-  </div>
-</section>
+  </section>
 
-<section class="fascia" id="lavori">
-  <div class="dentro">
-    <h2>Agent Mesh: la stessa squadra a un tredicesimo del costo</h2>
-    <p class="intro">Un comando prende un obiettivo, lo divide in compiti, dà a ogni agente una copia isolata del progetto e unisce solo il lavoro che passa i test. Il ramo principale non viene mai toccato.</p>
-
-    <div class="confronto due">
-      <dl class="barre">
-        <dt>Costo, prima</dt><dd><i style="width:100%"></i>0,802 $</dd>
-        <dt>Costo, dopo</dt><dd class="dopo"><i style="width:7.7%"></i>0,062 $</dd>
-      </dl>
-      <dl class="barre">
-        <dt>Tempo, prima</dt><dd><i style="width:100%"></i>83 s</dd>
-        <dt>Tempo, dopo</dt><dd class="dopo"><i style="width:50.6%"></i>42 s</dd>
-      </dl>
+  <div class="colonne">
+    <div class="corpo">
+      <section>
+        <h2 data-t="esperienza">Esperienza</h2>
+        <article class="voce" data-modello="powerbi">
+          <div class="capo"><h3 data-t="e1">Sviluppatore Power BI</h3><span class="quando" data-t="e1q">Dal 2025</span></div>
+          <p class="dove">Maurelli Distribuzione S.p.A.</p>
+          <ul>
+            <li class="riga" id="r-dashboard" data-t="e1a">Dashboard Power BI, modellazione e pulizia dei dati</li>
+            <li class="riga" id="r-visual" data-t="e1b">Layout in HTML e CSS per custom visual</li>
+            <li class="riga" id="r-report" data-t="e1c">Distribuzione della reportistica, revisione UI/UX</li>
+          </ul>
+        </article>
+        <article class="voce" data-modello="produzione">
+          <div class="capo"><h3 data-t="e2">Responsabile Produzione</h3><span class="quando">2020-2023</span></div>
+          <p class="dove">Kermes S.r.l.</p>
+          <ul>
+            <li class="riga" id="r-ordini" data-t="e2a">Logistica, accettazione ordini, dati di clienti e fornitori</li>
+            <li class="riga" id="r-team" data-t="e2b">Gestione del team di coordinazione logistica</li>
+            <li class="riga" id="r-interfacce" data-t="e2c">Interfacce su Excel e Power BI</li>
+          </ul>
+        </article>
+        <article class="voce" data-modello="logistica">
+          <div class="capo"><h3 data-t="e3">Coordinatore Logistica</h3><span class="quando">2012-2020</span></div>
+          <p class="dove">Kermes S.r.l.</p>
+          <ul>
+            <li class="riga" id="r-gestionale" data-t="e3a">Gestionale aziendale costruito su Excel</li>
+            <li class="riga" id="r-piani" data-t="e3b">Piani di lavoro su Excel e MySQL</li>
+            <li class="riga" id="r-smistamento" data-t="e3c">Logistica, produzione, smistamento clienti</li>
+          </ul>
+        </article>
+      </section>
+      <section>
+        <h2 data-t="progetti">Progetti personali</h2>
+        <article class="voce" data-modello="mesh">
+          <div class="capo"><h3>Agent Mesh</h3><span class="quando">Python, MCP, Git</span></div>
+          <p class="riga" id="r-mesh" data-t="g1">Più agenti sullo stesso progetto senza conflitti: compiti, copie isolate, test, revisione, unione. Sceglie da sé fra un agente solo e una squadra.</p>
+        </article>
+        <article class="voce" data-modello="nexus">
+          <div class="capo"><h3>Nexus</h3><span class="quando">Python, DuckDB, FastAPI</span></div>
+          <p class="riga" id="r-nexus" data-t="g2">Domande ai dati in italiano: Claude propone un piano, il motore lo valida e calcola. Prototipo con oltre 1.000 test.</p>
+        </article>
+        <article class="voce" data-modello="mappa">
+          <div class="capo"><h3>Hybrid BI Map</h3><span class="quando">React, TypeScript, Three.js</span></div>
+          <p class="riga" id="r-mappa" data-t="g3">Dalla rete di consegna al magazzino 3D con gli stessi filtri, più GPS dal vivo. Oltre 3.500 test.</p>
+        </article>
+        <article class="voce" data-modello="flegrei">
+          <div class="capo"><h3 data-t="g4n">Campi Flegrei</h3><span class="quando" data-t="g4q">Dati pubblici INGV</span></div>
+          <p class="riga" id="r-flegrei" data-t="g4">I terremoti dal 2018 al novembre 2026 sotto il rilievo vero, puliti con una regola dichiarata e ricontrollati.</p>
+        </article>
+      </section>
     </div>
-    <p style="margin-top:22px;max-width:70ch">Stesso lavoro, stesso esito: 3 compiti uniti su 3, controlli di accettazione 4 su 4. Il risparmio viene da due scelte: agli agenti arriva solo il contesto che serve, e a giudicare basta un modello medio.</p>
 
-    <div class="confronto due" style="margin-top:clamp(48px,6vw,84px)">
-      <div><h3>Dove la squadra perdeva</h3>
-      <p>Quattro modifiche che dipendono l'una dall'altra. Un agente solo: 8 casi su 8, circa 0,017 $. La squadra: 4 o 5 su 8, in media 0,055 $.</p></div>
-      <div><h3>Cosa ne ho fatto</h3>
-      <p>I compiti dipendenti ora vanno a turni, e la squadra arriva a 8 su 8. Poi una modalità automatica: Agent Mesh legge il piano e sceglie da sé fra un agente e una squadra, scrivendo il perché.</p></div>
-    </div>
-    <p class="nota" style="margin-top:26px">Prove piccole, sul mio PC, ottobre 2026. Costi a listino. Python, SQLite, MCP, Git worktree.</p>
-
-    <article class="lavoro">
-      <h3>Nexus: l'AI propone il calcolo, non i numeri</h3>
-      <p class="intro">Si fa una domanda ai dati in italiano. Claude la traduce in un piano, il motore lo controlla e calcola. Il modello non vede mai i valori, quindi non può inventarli.</p>
-      <div class="quadro piano">
-        <div><b>La domanda</b>Qual è la somma dei prezzi riportati negli item selezionati?</div>
-        <div><b>Il piano, validato</b><pre>"operation": "aggregate_measure",
-"measure_id": "olist.price",
-"unit": "BRL",
-"aggregation": "sum"</pre></div>
-        <div class="fine"><b>La risposta, con le prove</b><span>230 BRL</span>Somma dei prezzi: non è margine, non è ricavo netto.</div>
-      </div>
-      <p style="margin-top:20px;max-width:70ch">Più di 1.000 test, tentativi di prompt injection rifiutati, 1,55 milioni di record caricati in 52 secondi in locale. È un prototipo: le previsioni sono verificate solo su dati sintetici, e c'è scritto.</p>
-      <p class="nota" style="margin-top:12px">Python, DuckDB, FastAPI, Pydantic, API di Claude. L'esempio usa dati di prova.</p>
-    </article>
-
-    <article class="lavoro">
-      <h3>Campi Flegrei: 2.704 terremoti, uno per punto</h3>
-      <p class="intro">Dati pubblici INGV, puliti con una regola dichiarata e ricontrollati da uno script indipendente. La versione completa è un replay 3D della caldera, pensato per diventare un custom visual Power BI.</p>
-      <figure class="quadro grafico"><canvas id="terremoti" role="img" aria-label="Terremoti ai Campi Flegrei per data e profondità dal 2018 al novembre 2026. Diventano molto più fitti dal 2023; il più forte è di magnitudo 4,7 il 31 luglio 2026."></canvas></figure>
-      <p class="nota" style="margin-top:12px">Dal 2018 al 26 novembre 2026. Più in basso è più profondo, più grande è più forte, in blu da magnitudo 4. Uno, a 9,4 km, è fuori dal grafico. Fonte: INGV, catalogo FDSN, CC BY 4.0. Elaborazione personale, non è un servizio ufficiale.</p>
-    </article>
-
-    <article class="lavoro">
-      <h3>Hybrid BI Map: dalla mappa d'Italia allo scaffale</h3>
-      <p class="intro">Un visual che parte dalla rete di consegna, apre il magazzino in 3D e arriva alla singola ubicazione, con gli stessi filtri. Più tracciamento GPS, provato con un iPhone vero.</p>
-      <div class="quadro"><svg id="magazzino" viewBox="0 0 1240 470" role="img" aria-label="Magazzino in assonometria: quattro scaffali con le ubicazioni colorate per riempimento."></svg></div>
-      <p class="nota" style="margin-top:12px">Disegno con dati dimostrativi. React, TypeScript, MapLibre, deck.gl, Three.js, più di 3.500 test.</p>
-    </article>
-
-    <article class="lavoro">
-      <h3>Altri lavori</h3>
-      <div class="altri">
-        <div><h4>Officina</h4><p>17 widget per report e gestionali, con un configuratore che genera il codice React pronto da copiare.</p></div>
-        <div><h4>Mod per Claude Code</h4><p>Sei estensioni nate dall'analisi di 30 mie sessioni: passaggio di consegne, ripresa dopo il limite d'uso, posta fra agenti.</p></div>
-        <div><h4>Bus e metro a Napoli</h4><p>112 linee che si muovono sulla mappa secondo l'orario programmato, con la parte di città a più di 500 metri da una fermata.</p></div>
-        <div><h4>Dashboard vendite</h4><p>Vendite nazionali in Power BI e DAX, con drill-through e KPI dinamici.</p></div>
-        <div><h4>Monitoraggio spedizioni</h4><p>Excel e Power Query, con avvisi automatici.</p></div>
-        <div><h4>Analisi HR</h4><p>Turnover e performance dei dipendenti con Python e Power BI.</p></div>
-      </div>
-      <p style="margin-top:28px;max-width:75ch">Pubblici su GitHub: <a href="https://github.com/Antonio-G9/CAPSTONE-EPICODE">Capstone EPICODE</a>, <a href="https://github.com/Antonio-G9/Prova-finale-Power-BI-OLIST-">Power BI sui dati Olist</a>, <a href="https://github.com/Antonio-G9/Prova-finale-Google-Looker">Google Looker</a>.</p>
-    </article>
+    <aside>
+      <section>
+        <h2 data-t="competenze">Competenze</h2>
+        <div class="riga" id="r-powerbi"><h3 data-t="c1">Power BI e DAX</h3><p data-t="c1t">report, modelli dati, custom visual</p></div>
+        <div class="riga" id="r-excel"><h3 data-t="c2">Excel e Power Query</h3><p data-t="c2t">avanzato, dal 2012</p></div>
+        <div class="riga" id="r-agenti"><h3 data-t="c3">Agenti AI</h3><p data-t="c3t">Claude Code, Codex, MCP, API di Claude, misura di costo e qualità</p></div>
+        <div class="riga" id="r-sql"><h3>SQL</h3><p>MySQL, DuckDB</p></div>
+        <div class="riga" id="r-python"><h3>Python</h3><p data-t="c5t">analisi dati, automazione, test</p></div>
+        <div class="riga" id="r-ux"><h3>UI/UX</h3><p data-t="c6t">dashboard e sistemi di componenti</p></div>
+        <div class="riga" id="r-web"><h3>Web</h3><p data-t="c7t">HTML, CSS, React con gli agenti</p></div>
+        <div class="riga" id="r-looker"><h3>Google Looker</h3><p data-t="c8t">progetto finale EPICODE</p></div>
+      </section>
+      <section>
+        <h2 data-t="formazione">Formazione</h2>
+        <div class="riga" id="r-epicode"><h3>Data Analyst Professional</h3><p>Academy EPICODE, 2023-2024</p></div>
+        <div class="riga" id="r-microsoft"><h3>Power BI Data Analyst</h3><p>Microsoft Learn, 2024</p></div>
+        <div class="riga" id="r-google"><h3>Google Data Analytics</h3><p data-t="f3t">Google e Coursera, 2023</p></div>
+        <div class="riga"><h3 data-t="f4">Maturità scientifica</h3><p>Liceo «Carlo Miranda», 2011</p></div>
+      </section>
+      <section>
+        <h2 data-t="lingue">Lingue</h2>
+        <p class="riga" id="r-italiano" data-t="l1">Italiano, madrelingua</p>
+        <p class="riga" id="r-inglese" data-t="l2">Inglese, B1</p>
+      </section>
+      <section>
+        <h2 data-t="persone">Con le persone</h2>
+        <p class="riga" id="r-persone" data-t="persone-testo">Guida di un team, comunicazione, problem solving, gestione del tempo.</p>
+      </section>
+    </aside>
   </div>
-</section>
-
-<section class="fascia esperienza" id="esperienza">
-  <div class="dentro">
-    <h2>Prima i colli, poi i dati, adesso gli agenti</h2>
-    <p class="intro">Il mestiere è rimasto lo stesso: dividere il lavoro, evitare le collisioni, controllare prima di spedire.</p>
-    <ol class="linea">
-      <li class="oggi"><span class="tratto" style="grid-column:14/16"></span><div class="testo"><h3>Sviluppatore Power BI</h3><p class="ditta">Maurelli Distribuzione S.p.A.</p><p class="anni">Dal 2025</p>
-        <ul><li>Dashboard in Power BI, dalla modellazione alla pubblicazione</li><li>Layout in HTML e CSS per custom visual</li><li>Modellazione e pulizia dei dati</li><li>Monitoraggio e distribuzione della reportistica</li><li>Revisione UI/UX dei report esistenti</li></ul></div></li>
-      <li><span class="tratto" style="grid-column:12/14"></span><div class="testo"><h3>Data Analyst, formazione</h3><p class="ditta">Academy EPICODE</p><p class="anni">2023-2024</p>
-        <ul><li>Analisi, modellazione e visualizzazione dei dati</li><li>Progetti di gruppo in BuildWeek</li></ul></div></li>
-      <li><span class="tratto" style="grid-column:9/12"></span><div class="testo"><h3>Responsabile Produzione</h3><p class="ditta">Kermes S.r.l.</p><p class="anni">2020-2023</p>
-        <ul><li>Logistica e accettazione degli ordini clienti</li><li>Raccolta e gestione dati per clienti e fornitori</li><li>Gestione del team di coordinazione logistica</li><li>Interfacce su Excel e Power BI</li></ul></div></li>
-      <li><span class="tratto" style="grid-column:1/9"></span><div class="testo"><h3>Coordinatore Logistica</h3><p class="ditta">Kermes S.r.l.</p><p class="anni">2012-2020</p>
-        <ul><li>Gestionale aziendale costruito su Excel</li><li>Piani di lavoro su Excel e MySQL</li><li>Gestione di logistica e produzione</li><li>Smistamento della logistica clienti</li></ul></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="fascia" id="competenze">
-  <div class="dentro">
-    <h2>Niente percentuali: dove l'ho usato</h2>
-    <dl class="uso">
-      <div><dt>Power BI e DAX</dt><dd>In Maurelli dal 2025. Report, modelli dati, custom visual in HTML e CSS.</dd></div>
-      <div><dt>Excel e Power Query</dt><dd>Dal 2012. In Kermes ci ho costruito il gestionale con cui si lavorava.</dd></div>
-      <div><dt>Agenti AI</dt><dd>Claude Code, Codex, server MCP, API di Claude con output strutturato, valutazioni di costo e qualità.</dd></div>
-      <div><dt>SQL</dt><dd>MySQL in Kermes, DuckDB in Nexus.</dd></div>
-      <div><dt>Python</dt><dd>Agent Mesh, Nexus, preparazione e verifica dei dati aperti.</dd></div>
-      <div><dt>UI/UX</dt><dd>Revisione dei report aziendali, sistemi di componenti, tema chiaro e scuro.</dd></div>
-      <div><dt>Web e 3D</dt><dd>HTML, CSS, React, Three.js e MapLibre, scritti con gli agenti e controllati da me.</dd></div>
-      <div><dt>Google Looker</dt><dd>Prova finale EPICODE, pubblica su GitHub.</dd></div>
-    </dl>
-    <div class="tre">
-      <div><h3>Formazione</h3><ul>
-        <li>Power BI Data Analyst<span>Microsoft Learn, 2024</span></li>
-        <li>Data Analyst Professional<span>Academy EPICODE, 2024</span></li>
-        <li>Google Data Analytics<span>Google e Coursera, 2023</span></li>
-        <li>Diploma di maturità scientifica<span>Liceo «Carlo Miranda», 2011</span></li></ul></div>
-      <div><h3>Lingue</h3><ul><li>Italiano<span>Madrelingua</span></li><li>Inglese<span>B1</span></li></ul></div>
-      <div><h3>Con le persone</h3><ul><li>Guida di un team</li><li>Comunicazione efficace</li><li>Problem solving e pensiero analitico</li><li>Gestione del tempo</li><li>Adattabilità</li></ul></div>
-    </div>
-  </div>
-</section>
 </main>
+</div>
 
-<footer class="fascia contatti" id="contatti">
-  <div class="dentro">
-    <h2>Hai un lavoro da mettere sul nastro?</h2>
-    <a class="posta" href="mailto:ant.granata93@gmail.com">ant.granata93@gmail.com</a>
-    <div class="vie"><a href="tel:+393885690111">+39 388 569 0111</a><a href="https://www.linkedin.com/in/antonio-granata-36bb1b2aa">LinkedIn</a><a href="https://github.com/Antonio-G9">GitHub</a><span style="padding:9px 0">Napoli</span></div>
-    <div class="versioni">
-      <a href="pull-request/index.html"><b>Il CV come pull request</b>Per chi legge codice: modifiche, controlli, revisione.</a>
-      <a href="Antonio-Granata-CV-IT.pdf"><b>PDF in italiano</b>Una pagina A4, leggibile anche dai software di selezione.</a>
-      <a href="Antonio-Granata-CV-EN.pdf"><b>PDF in English</b>One A4 page, plain text inside.</a>
-    </div>
-    <p class="nota">Pagina costruita con un agente AI e controllata sui repository. L'hub in apertura è un'animazione e le risposte sul nastro seguono regole scritte: qui dentro non gira nessun modello.</p>
-  </div>
-</footer>
+<canvas id="carta" aria-hidden="true"></canvas>
+<div id="presa"></div>
+<div id="nomi" aria-hidden="true"></div>
 
-<script src="dati/campi-flegrei.js"></script>
+<nav id="comandi">
+  <button id="tutto" type="button" data-t="tutto" hidden>Solleva tutto</button>
+  <button id="apri-annuncio" type="button" data-t="adatta" hidden>Adatta a un annuncio</button>
+  <button id="lingua" type="button" lang="en">English</button>
+  <a id="pdf" href="Antonio-Granata-CV-IT.pdf" data-t="pdf">Scarica il PDF</a>
+</nav>
+
+<form id="annuncio" hidden>
+  <button type="button" id="chiudi-annuncio" data-t="chiudi">Chiudi</button>
+  <h2 data-t="an-titolo">Hai un annuncio?</h2>
+  <p class="spiega" data-t="an-testo">Incolla i requisiti. Le righe che li dimostrano si staccano dal foglio.</p>
+  <label for="testo" class="nascosto" data-t="an-label">Requisiti dell'annuncio</label>
+  <textarea id="testo" rows="4" maxlength="6000"></textarea>
+  <button type="submit" id="cerca" data-t="an-cerca">Cerca le prove</button>
+  <p class="esempi"><span data-t="an-esempi">Oppure prova con:</span> <span id="esempi"></span></p>
+  <div id="esito" role="status"></div>
+  <p class="nota" data-t="an-nota">Il testo non lascia il browser. Qui le regole sono scritte a mano; gli agenti veri lavorano in Agent Mesh.</p>
+</form>
+
+<div id="barra" hidden>
+  <div><h2 id="b-titolo"></h2><p id="b-testo"></p><p id="b-stato" role="status"></p></div>
+  <div id="b-extra"></div>
+  <div class="passi"><button type="button" id="b-prima" data-t="prima">Precedente</button><button type="button" id="b-dopo" data-t="dopo">Successivo</button><button type="button" id="b-chiudi" data-t="richiudi">Richiudi</button></div>
+</div>
+
+<script src="testi.js"></script>
 <script src="vendor/three-0.180.iife.min.js"></script>
-<script src="hub.js"></script>
-<script src="pagina.js"></script>
+<script src="dati/campi-flegrei.js"></script>
+<script src="modelli.js"></script>
+<script src="foglio.js"></script>
 </body>
 </html>

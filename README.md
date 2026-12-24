@@ -1,26 +1,38 @@
 # CV di Antonio Granata
 
-Il CV esiste in tre versioni, con gli stessi fatti:
+Un CV normale su un foglio A4, che si comporta come un libro pop-up. All'apertura tutto si alza dalla carta in 3D e torna piatto. Poi chi legge può:
 
-| Versione | File | A chi serve |
-|---|---|---|
-| Hub 3D | `index.html` | A chi apre il link: i pacchi sul nastro sono i pezzi del CV, e si può mettere sul nastro un requisito per vedere se c'è la prova |
-| Pull request | `pull-request/index.html` | A chi scrive codice: il CV è una modifica da rivedere e unire |
-| PDF di una pagina | `Antonio-Granata-CV-IT.pdf`, `Antonio-Granata-CV-EN.pdf` | A chi seleziona e ai programmi che leggono i CV |
+- **sollevare** una singola esperienza o un progetto e giocarci (il muletto, il report, gli agenti, i terremoti dei Campi Flegrei);
+- **incollare un annuncio**: tre aeroplanini cercano le prove e le righe giuste si staccano dal foglio, con l'elenco di ciò che manca;
+- **stampare** la versione evidenziata o copiarne il link;
+- **girare il foglio** in inglese;
+- scaricare il PDF di una pagina.
+
+Il testo resta sempre HTML vero: si seleziona, si legge con uno screen reader e si stampa.
 
 ## Aprirlo e modificarlo
 
 Non c'è niente da compilare: basta aprire `index.html` in un browser.
 
-I PDF nascono da `stampa/cv-it.html` e `stampa/cv-en.html`. Dopo una modifica si rigenerano con Playwright installato:
+| File | Cosa contiene |
+|---|---|
+| `index.html` | Il CV in italiano |
+| `testi.js` | La versione inglese, i testi dei comandi e le regole che collegano un annuncio alle righe |
+| `foglio.js` | Il foglio che si inclina, si alza e si gira |
+| `modelli.js` | Le sette scene di carta |
+| `stile.css` | L'aspetto, stampa compresa |
+
+Dopo una modifica i PDF si rigenerano dalla pagina stessa, con Playwright installato:
 
 ```bash
 node stampa/crea-pdf.js
 ```
 
-- `hub.js` disegna l'hub. Dalla console del browser, `hub.collaudo(90)` fa correre 90 secondi e conta i pacchi usciti dai nastri: `fuori` deve essere 0.
-- `pagina.js` contiene le risposte ai requisiti (`REGOLE`). Sono regole scritte a mano, non un modello: ogni «passa» cita una prova.
-- Senza WebGL compare un'immagine dell'hub. Con le animazioni ridotte la scena resta ferma.
+Un link può arrivare già su misura: `?per=power-bi,sql,logistica` mette in rilievo quelle righe, `&lingua=en` apre in inglese. Le chiavi sono le prime parole di ogni regola in `testi.js`.
+
+Le regole dell'annuncio sono scritte a mano: qui non gira nessun modello e il testo non lascia il browser. Senza WebGL resta il CV piatto, annuncio compreso. Con le animazioni ridotte non parte niente da solo.
+
+Dalla console, `cv.collaudo('logistica', 120)` fa correre una scena per due minuti: `rotti` deve essere 0.
 
 ## Da dove vengono i numeri
 
@@ -31,14 +43,17 @@ I progetti personali sono in repository privati: i documenti si possono vedere i
 | 90 pull request unite in Agent Mesh, 46 in Nexus | GitHub, dicembre 2026 |
 | 3.041 test superati | Agent Mesh, piano di lavoro |
 | Circa 40 strumenti MCP | Agent Mesh, codice e registro delle prove |
-| Costo da 0,802 a 0,062 dollari (−92%), tempo da 83 a 42 secondi | Agent Mesh, misure di costo e qualità: un benchmark piccolo, stesso esito |
-| Il caso in cui un agente solo batte la squadra | Agent Mesh, stesse misure, lavoro con parti molto legate fra loro |
-| 1.089 test superati, 1.550.922 record in 52,45 secondi | Nexus, registro delle modifiche e consegne |
-| 3.539 test superati | Hybrid BI Map, rapporto dei test |
-| 2.719 terremoti localizzati | Catalogo INGV, esplosioni escluse; il grafico parte dal 2018 e ne mostra 2.704 |
+| Costo ridotto del 92% (da 0,802 a 0,062 dollari) | Agent Mesh, misure di costo e qualità: un benchmark piccolo, stesso esito |
+| «Basta un agente solo» | Agent Mesh, stesse misure, lavoro con parti molto legate fra loro |
+| Oltre 1.000 test (1.089) | Nexus, consegne |
+| Oltre 3.500 test (3.539) | Hybrid BI Map, rapporto dei test |
+| 2.575 terremoti nella scena | Catalogo INGV dal 2018 al 26 novembre 2026, esplosioni escluse, solo quelli dentro il riquadro mostrato |
+
+Le scene di Power BI, produzione, logistica, Nexus e Hybrid BI Map usano dati dimostrativi.
 
 ## Materiali di altri
 
 - [Three.js](https://threejs.org) 0.180, licenza MIT, in `vendor/`: solo le parti usate, unite con esbuild.
-- Archivo e JetBrains Mono, licenza SIL OFL 1.1, in `font/`.
-- Dati sismici INGV, licenza CC BY 4.0, in `dati/`.
+- Schibsted Grotesk, licenza SIL OFL 1.1, in `font/`.
+- Terremoti INGV, licenza CC BY 4.0.
+- Rilievo da AWS Terrain Tiles (Tilezen): SRTM, U.S. Geological Survey; EU-DEM, prodotto con dati e informazioni Copernicus finanziati dall'Unione europea; ETOPO1, NOAA/NCEI.
