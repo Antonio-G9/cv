@@ -153,7 +153,7 @@
       },
       cursore: (n, a, b, f) => { const i = document.createElement('input'); Object.assign(i, { type: 'range', min: a, max: b, value: a, id: 'b-cursore' }); i.setAttribute('aria-label', n); i.oninput = () => f(+i.value); ex.append(i); return i; },
     });
-    barra.classList.toggle('larga', ex.children.length > 4);
+    barra.classList.toggle('larga', ex.children.length > 3);
   };
   const scriviIn = (e, s) => { if (s && e.textContent !== s) e.textContent = s; };
   setInterval(() => { const m = aperta?.modello; if (!m) return; scriviIn($('#b-stato'), m.stato?.()); scriviIn($('#b-testo'), m.racconto?.()); segna(); }, 250);
