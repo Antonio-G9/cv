@@ -123,6 +123,7 @@ aside p{color:var(--grigio)}
  .capo h3{flex:1 1 60%}
  .capo .quando{margin-left:0;order:4;flex:1 0 100%}
  aside .riga,aside h3{font-size:16px}
+ .competenze{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));column-gap:20px;align-items:start}.competenze h2{grid-column:1/-1}.competenze .riga{overflow-wrap:break-word;min-width:0}
  #barra{grid-template-columns:minmax(0,1fr);bottom:0;width:100vw;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));gap:4px}
  .passi{grid-column:1;justify-content:space-between}
  .larga #b-extra{grid-row:auto;gap:0 11px;font-size:15px;margin:0;padding-top:0}
