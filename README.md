@@ -2,7 +2,8 @@
 
 Un CV normale su un foglio A4, che si comporta come un libro pop-up. All'apertura tutto si alza dalla carta in 3D e torna piatto. Poi chi legge può:
 
-- **sollevare** una singola esperienza o un progetto e giocarci (il muletto, il report, gli agenti, i terremoti dei Campi Flegrei);
+- **sollevare** una singola esperienza o un progetto e giocarci (il muletto, gli agenti, i terremoti dei Campi Flegrei);
+- seguire la **storia di un report**: dal processo ai dati, al modello, alla pagina, fino alla decisione che cambia il processo;
 - **incollare un annuncio**: tre aeroplanini cercano le prove e le righe giuste si staccano dal foglio, con l'elenco di ciò che manca;
 - **stampare** la versione evidenziata o copiarne il link;
 - **girare il foglio** in inglese;
@@ -19,7 +20,7 @@ Non c'è niente da compilare: basta aprire `index.html` in un browser.
 | `index.html` | Il CV in italiano |
 | `testi.js` | La versione inglese, i testi dei comandi e le regole che collegano un annuncio alle righe |
 | `foglio.js` | Il foglio che si inclina, si alza e si gira |
-| `modelli.js` | Le sette scene di carta |
+| `modelli.js` | Le otto scene di carta |
 | `stile.css` | L'aspetto, stampa compresa |
 
 Dopo una modifica i PDF si rigenerano dalla pagina stessa, con Playwright installato:
@@ -44,12 +45,12 @@ I progetti personali sono in repository privati: i documenti si possono vedere i
 | 3.041 test superati | Agent Mesh, piano di lavoro |
 | Circa 40 strumenti MCP | Agent Mesh, codice e registro delle prove |
 | Costo ridotto del 92% (da 0,802 a 0,062 dollari) | Agent Mesh, misure di costo e qualità: un benchmark piccolo, stesso esito |
-| «Basta un agente solo» | Agent Mesh, stesse misure, lavoro con parti molto legate fra loro |
+| «Quando basta un agente solo» (scena del livello agentico) | Agent Mesh, stesse misure, lavoro con parti molto legate fra loro |
 | Oltre 1.000 test (1.089) | Nexus, consegne |
 | Oltre 3.500 test (3.539) | Hybrid BI Map, rapporto dei test |
 | 2.575 terremoti nella scena | Catalogo INGV dal 2018 al 26 novembre 2026, esplosioni escluse, solo quelli dentro il riquadro mostrato |
 
-Le scene di Power BI, produzione, logistica, Nexus e Hybrid BI Map usano dati dimostrativi.
+La scena di Power BI contiene un piccolo processo simulato: gli ordini arrivano ogni 5 minuti circa e una baia ne carica uno ogni 6,5, quindi si forma una coda. Il report calcola i suoi numeri da lì, sugli ultimi sei passaggi di ogni fase, e cambia davvero quando si apre la seconda baia. Anche produzione, logistica, Nexus e Hybrid BI Map usano dati dimostrativi.
 
 ## Materiali di altri
 

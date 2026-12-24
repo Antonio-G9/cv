@@ -2,7 +2,7 @@
 :root{color-scheme:light;--verde:#0f5a49;--riga:#ffffff2b;--carta:#fff;--ink:#171816;--grigio:#565a55;--filo:#d9dbd6;--evid:#ffe680;--cella:43px}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{background:var(--verde);scrollbar-gutter:stable}
-body{color:var(--ink);font:400 14.5px/1.4 Schibsted,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+body{color:var(--ink);font:400 15px/1.43 Schibsted,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
 ul,ol{list-style:none;padding:0}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -31,29 +31,24 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;visibil
 h1{font-size:56px;font-weight:800;line-height:1;letter-spacing:-.03em;position:relative;width:max-content;max-width:100%}
 .ruolo{font-size:20px;font-weight:600;margin-top:7px}
 .solo-stampa{display:none}
-.recapiti{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:6px;color:var(--grigio)}
-h2{font-size:18px;font-weight:800;line-height:1.2;color:var(--verde);letter-spacing:-.01em}
-h3{font-size:14.5px;font-weight:700;line-height:1.35}
-.profilo{margin-top:16px}
+.recapiti{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:8px;color:var(--grigio)}
+h2{font-size:19px;font-weight:800;line-height:1.2;color:var(--verde);letter-spacing:-.01em}
+h3{font-size:15px;font-weight:700;line-height:1.35}
+.profilo{margin-top:22px}
 .profilo p{margin-top:3px}
-.livello{margin-top:14px}
-.livello ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:9px;border-top:2px solid var(--ink)}
-.livello li{padding:9px 12px 10px 0;font-size:13px;line-height:1.38;background:var(--carta)}
-.livello li+li{padding-left:12px;border-left:1px solid var(--filo)}
-.livello li h3{margin-bottom:2px}
-.colonne{display:grid;grid-template-columns:540px 1fr;gap:40px;margin-top:14px}
-.corpo section+section,aside section+section{margin-top:15px}
-.corpo .voce{margin-top:7px}
+.colonne{display:grid;grid-template-columns:540px 1fr;gap:40px;margin-top:21px}
+.corpo section+section,aside section+section{margin-top:21px}
+.corpo .voce{margin-top:10px}
 .capo{display:flex;align-items:baseline;gap:4px 14px}
-.capo h3{font-size:15.5px}
+.capo h3{font-size:16px}
 .capo .quando{margin-left:auto;color:var(--grigio);white-space:nowrap}
 .dove{color:var(--grigio)}
 .corpo ul{margin-top:2px}
 .corpo ul li{padding-left:15px;position:relative;width:max-content;max-width:100%}
 .corpo ul li::marker{content:none}
 .corpo ul li::after{content:"";position:absolute;left:1px;top:.62em;width:5px;height:5px;background:var(--verde)}
-aside .riga{margin-top:6px;font-size:13.5px;line-height:1.36}
-aside h3{font-size:14px}
+aside .riga{margin-top:9px;font-size:13.5px;line-height:1.4}
+aside h3{font-size:14.5px}
 aside p{color:var(--grigio)}
 .solleva{color:var(--verde);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;padding:12px 0 12px 12px;margin:-12px 0}
 .capo .solleva{order:3}
@@ -90,7 +85,7 @@ aside p{color:var(--grigio)}
 #esito li svg{position:absolute;left:0;top:6px;width:16px;height:16px}
 #esito .azioni{display:flex;flex-wrap:wrap;gap:0 16px}
 #esito .azioni button{min-height:40px;font-weight:700;color:var(--verde);text-decoration:underline;text-underline-offset:3px}
-#barra{position:fixed;z-index:7;left:50%;bottom:22px;transform:translateX(-50%);width:min(980px,calc(100vw - 32px));display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 28px;align-items:center;background:var(--ink);color:#fff;padding:14px 20px}
+#barra{position:fixed;z-index:7;left:50%;bottom:22px;transform:translateX(-50%);width:min(980px,calc(100vw - 32px));display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 28px;align-items:center;background:#171816fe;color:#fff;padding:14px 20px} /* mai del tutto opaca: a tutta larghezza alcuni browser tagliano il canvas dietro */
 #barra h2{color:#fff;font-size:20px}
 #barra p{color:#e4e6e1;max-width:62ch}
 #b-stato:not(:empty){font-weight:700;color:#fff}
@@ -98,6 +93,7 @@ aside p{color:var(--grigio)}
 #barra button:hover{text-decoration-color:#fff}
 #b-extra{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center}
 #b-extra:empty{display:none}
+.larga #b-extra{grid-row:2;grid-column:1/-1;gap:0 22px;border-top:1px solid #fff3;padding-top:4px;margin-bottom:-8px}
 #b-extra input{width:220px;height:44px;accent-color:#f7c325}
 #b-extra button[aria-pressed=true]{color:#f7c325}
 .passi{display:flex;gap:18px;grid-column:3}
@@ -122,16 +118,15 @@ aside p{color:var(--grigio)}
  .ruolo{font-size:18px}
  body{font-size:16px;line-height:1.5}
  .colonne{grid-template-columns:minmax(0,1fr);gap:26px}
- .livello ol{grid-template-columns:minmax(0,1fr)}
- .livello li{padding:9px 0 10px;font-size:15px}
- .livello li+li{padding-left:0;border-left:0;border-top:1px solid var(--filo)}
  .capo{flex-wrap:wrap}
  .capo h3{flex:1 1 60%}
  .capo .quando{margin-left:0;order:4;flex:1 0 100%}
  aside .riga,aside h3{font-size:16px}
  #barra{grid-template-columns:minmax(0,1fr);bottom:0;width:100vw;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));gap:4px}
  .passi{grid-column:1;justify-content:space-between}
+ .larga #b-extra{grid-row:auto;gap:0 11px;font-size:15px;margin:0;padding-top:0}
  #comandi{gap:0 18px;font-size:15px}
+ .vano span{font-size:10.5px}
 }
 @page{size:A4;margin:0}
 @media print{
@@ -139,16 +134,15 @@ aside p{color:var(--grigio)}
  canvas,#presa,#nomi,#comandi,#annuncio,#barra,.solleva,.vano,.lettera{display:none!important}
  .scena{padding:0;background:none;perspective:none!important}
  .foglio{width:210mm;min-height:0;height:296.5mm;overflow:hidden;padding:11mm 13mm 0;box-shadow:none;transform:none!important}
- body{font-size:9.4pt;line-height:1.4}
+ body{font-size:9.7pt;line-height:1.43}
  h1{font-size:34pt}.ruolo{font-size:13pt;margin-top:4pt}.recapiti{margin-top:4pt}
- h2{font-size:12.5pt}h3,aside h3{font-size:9.6pt}.capo h3{font-size:10.4pt}
- .profilo,.livello,.colonne{margin-top:12pt}
- .solo-stampa{display:block}.recapiti a{text-decoration:none}.recapiti a[href*=linkedin]{font-size:0}.recapiti a[href*=linkedin]::after{content:"linkedin.com/in/antonio-granata-36bb1b2aa";font-size:9.4pt}
+ h2{font-size:12.8pt}h3,aside h3{font-size:9.9pt}.capo h3{font-size:10.7pt}
+ .profilo,.colonne{margin-top:14pt}
+ .solo-stampa{display:block}.recapiti a{text-decoration:none}.recapiti a[href*=linkedin]{font-size:0}.recapiti a[href*=linkedin]::after{content:"linkedin.com/in/antonio-granata-36bb1b2aa";font-size:9.7pt}
  .recapiti{gap:0 12pt}
- .livello li{font-size:8.2pt;padding:5pt 7pt 5pt 0!important;border-top:0!important}.livello li+li{padding-left:7pt!important;border-left:.5pt solid var(--filo)}
  .colonne{grid-template-columns:114mm 1fr;gap:9mm}
- .corpo section+section,aside section+section{margin-top:12pt}.corpo .voce{margin-top:7pt}
- aside .riga{font-size:9pt;line-height:1.32;margin-top:3.6pt}aside section+section{margin-top:9pt!important}
+ .corpo section+section,aside section+section{margin-top:14pt}.corpo .voce{margin-top:8.5pt}
+ aside .riga{font-size:9.3pt;line-height:1.36;margin-top:5pt}aside section+section{margin-top:12pt!important}
  .riga.su,.riga.su::before{transform:none!important}.riga.su::before{display:none}
  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }

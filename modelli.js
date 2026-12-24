@@ -138,21 +138,166 @@ window.MODELLI = (T, strumenti) => {
       } };
   };
 
-  /* ---------------------------------------------------------------- power bi */
+  /* ---------------------------------------------------------------- power bi: dal processo al report, e ritorno
+     Il processo in primo piano gira davvero (tempi simulati) e il report calcola i suoi numeri da lì. */
   const powerbi = () => {
-    const g = new T.Group(), colori = [C.blu, C.verde, C.giallo, C.rosso], col = [], X = m => -196 + m * 27, Y = c => -72 + c * 36;
-    const nomi = inglese() ? ['Fresh', 'Drinks', 'Home', 'Frozen'] : ['Fresco', 'Bevande', 'Casa', 'Surgelati'], mesi = [...(inglese() ? 'JFMAMJJASOND' : 'GFMAMGLASOND')];
-    const dati = [0, 1, 2, 3].map(c => mesi.map((_, m) => Math.round(26 + 34 * [0.9, 0.7, 0.8, 0.6][c] * (1 + 0.6 * Math.sin((m - 2 - c * 2.4) / 12 * 6.28)) + caso() * 18)));
-    const materiali = colori.map(c => new T.MeshLambertMaterial({ color: c })), spento = new T.Color('#d9dbd5');
-    for (let m = 0; m < 12; m++) { const f = insieme(); for (let c = 3; c >= 0; c--) { const b = box(19, 24, 1, materiali[c].clone(), X(m), Y(c)); b.userData = { tocco: 'dato', c, m, pieno: new T.Color(colori[c]), h: dati[c][m] }; b.scale.z = dati[c][m]; f.add(b); col.push(b); } g.add(f); }
-    const torre = insieme(box(60, 60, 1.5, C.ombra, 190, -10, 0)); const fette = [0, 1, 2, 3].map(c => { const b = box(44, 44, 1, C.carta, 190, -10, 0); b.material = materiali[c]; b.userData = { tocco: 'dato', c, m: -1 }; torre.add(b); return b; }); g.add(torre);
-    let cat = -1, mese = -1, z = [0, 0, 0, 0]; const tot = f => col.filter(f).reduce((s, b) => s + b.userData.h, 0), num = n => (n * 10).toLocaleString(inglese() ? 'en-GB' : 'it-IT');
-    return { g, etichette: [...mesi.map((s, m) => ({ x: X(m), y: -98, t: s })), ...nomi.map((s, c) => ({ x: -216, y: Y(c), t: s, fine: true })), { x: 190, y: -56, t: inglese() ? 'Total' : 'Totale' }],
-      stato: () => { const n = tot(b => (cat < 0 || b.userData.c === cat) && (mese < 0 || b.userData.m === mese)); const f = [cat < 0 ? null : nomi[cat], mese < 0 ? null : (inglese() ? 'month ' : 'mese ') + (mese + 1)].filter(Boolean).join(', '); return (inglese() ? 'Pallets: ' : 'Pallet: ') + num(n) + (f ? ` (${f})` : '') + '.'; },
-      tocca(o) { const u = o.userData; if (u.tocco !== 'dato') return; if (cat === u.c && mese === u.m) cat = mese = -1; else { cat = u.c; mese = u.m; } },
-      vivi(dt) {
-        for (const b of col) { const u = b.userData, si = cat < 0 || u.c === cat, qui = mese < 0 || u.m === mese; b.scale.z = segui(b.scale.z, si ? u.h * (qui ? 1 : 0.94) : 2, dt, 7); b.material.color.lerp(si && qui ? u.pieno : spento, 1 - Math.exp(-dt * 8)); }
-        let base = 1.5; fette.forEach((b, c) => { const v = tot(x => x.userData.c === c && (mese < 0 || x.userData.m === mese)) / (mese < 0 ? 30 : 2.4); z[c] = segui(z[c], cat < 0 || cat === c ? v : 0.01, dt, 7); b.position.z = base; b.scale.z = Math.max(0.01, z[c]); base += z[c]; });
+    const en = inglese(), g = new T.Group(), YP = -96, YD = 14, YB = 112, XF = [-212, -92, 84, 216], VERO = '#e9eeeb', CHIARO = '#c3cbc6', GRIGIO = '#565a55';
+    const fasi = en ? ['Order', 'Picking', 'Loading', 'Delivery'] : ['Ordine', 'Prelievo', 'Carico', 'Consegna'];
+    const TX = en ? {
+      cap: ['Process', 'Data', 'Model', 'Report', 'Decision'], fatti: 'Movements', dim: ['Calendar', 'Clients', 'Products', 'Phases'], dax: 'Avg minutes = AVERAGE ( Movements[Minutes] )',
+      dice: ['I start from the process: order, picking, loading, delivery. Somewhere a queue is forming.', 'Every step leaves a row. The red ones, duplicated or missing a time, are discarded and counted.', 'The rows become a model: movements in the middle, with calendar, clients, products and phases around.', 'First the question, then the empty page, then the DAX measure and only the charts that answer it.', 'The report says where to look: loading. Open the second bay and watch what changes.', 'Decision taken: with the second bay the queue clears, and the report measures it.'],
+      domanda: 'Where do we lose time?', trovato: p => `${p}% of the time goes into loading`, dopo: (a, b) => `With two bays: from ${a} to ${b} minutes`, totale: 'From order to delivery', coda: 'Waiting in a queue', perFase: 'Minutes per phase', nelTempo: 'Total over time', baia: '2nd bay', prima: 'was', sim: 'Simulated process', apri: 'Open the second bay', chiudi: 'Close the second bay',
+      st: [n => `Boxes queuing at loading: ${n}.`, (a, b) => `Rows collected: ${a}. Discarded: ${b}.`, () => 'One fact table, four dimensions.', (a, b) => `Total: ${a} minutes, ${b} of them queuing.`], una: (f, a, b) => `${f}: ${a} minutes on average, ${b} of them queuing.`,
+    } : {
+      cap: ['Processo', 'Dati', 'Modello', 'Report', 'Decisione'], fatti: 'Movimenti', dim: ['Calendario', 'Clienti', 'Prodotti', 'Fasi'], dax: 'Minuti medi = AVERAGE ( Movimenti[Minuti] )',
+      dice: ['Parto dal processo: ordine, prelievo, carico, consegna. Da qualche parte si forma una coda.', 'Ogni passaggio lascia una riga. Quelle rosse, doppie o senza orario, si scartano e si contano.', 'Le righe diventano un modello: movimenti al centro, intorno calendario, clienti, prodotti e fasi.', 'Prima la domanda, poi la pagina vuota, poi la misura in DAX e solo i grafici che rispondono.', 'Il report dice dove guardare: il carico. Apri la seconda baia e guarda cosa cambia.', 'Decisione presa: con la seconda baia la coda si scioglie, e il report lo misura.'],
+      domanda: 'Dove si perde tempo?', trovato: p => `Il ${p}% del tempo se ne va al carico`, dopo: (a, b) => `Con due baie: da ${a} a ${b} minuti`, totale: "Dall'ordine alla consegna", coda: 'In attesa, in coda', perFase: 'Minuti per fase', nelTempo: 'Totale nel tempo', baia: '2ª baia', prima: 'prima', sim: 'Processo simulato', apri: 'Apri la seconda baia', chiudi: 'Chiudi la seconda baia',
+      st: [n => `Scatole in coda al carico: ${n}.`, (a, b) => `Righe raccolte: ${a}. Scartate: ${b}.`, () => 'Una tabella dei fatti, quattro dimensioni.', (a, b) => `Totale: ${a} minuti, ${b} in coda.`], una: (f, a, b) => `${f}: ${a} minuti in media, ${b} in coda.`,
+    };
+
+    /* --- il processo, in minuti: arrivi più fitti di quanto una baia riesca a caricare --- */
+    const DURA = [3, 8, 6.5, 18], RITMO = 6; let ora = 0, nascita = 0, baie = 1, scatole = [], raccolte = 0, scartate = 0, serie = [], campione = 0, deciso = -1, prima = 0;
+    const storia = [[], [], [], []], righe = [];
+    const media = (l, k) => l.length ? l.reduce((s, r) => s + r[k], 0) / l.length : 0, minuti = f => media(storia[f], 'm'), coda = f => media(storia[f], 'q'), totale = () => [0, 1, 2, 3].reduce((s, f) => s + minuti(f), 0), inCoda = () => [0, 1, 2, 3].reduce((s, f) => s + coda(f), 0);
+    const passo = min => {
+      ora += min; nascita -= min; campione -= min;
+      if (nascita <= 0 && scatole.filter(s => s.f === 2 && s.fa < 0).length < 8) { scatole.push({ f: 0, da: ora, fa: -1, posto: 0, q: 0, m: null }); nascita = 4.4 + caso() * 1.2; }
+      for (const s of [...scatole]) {
+        if (s.fa < 0) { const presi = scatole.filter(o => o.f === s.f && o.fa >= 0).map(o => o.posto); if (presi.length < [1, 2, baie, 9][s.f]) { s.posto = 0; while (presi.includes(s.posto)) s.posto++; s.fa = 0; s.q = ora - s.da; } }
+        else if ((s.fa += min) >= DURA[s.f]) { const l = storia[s.f]; l.push({ m: ora - s.da, q: s.q }); if (l.length > 6) l.shift(); righe.push(s.f); s.f++; s.da = ora; s.fa = -1; if (s.f === 4) { scatole.splice(scatole.indexOf(s), 1); if (s.m) merci.remove(s.m); } }
+      }
+      if (campione <= 0) { campione = 5; serie.push([ora, totale()]); if (serie.length > 44) serie.shift(); }
+    };
+    const avanza = (min, b) => { baie = b; for (let i = 0; i < min * 2; i++) passo(0.5); righe.length = 0; };
+
+    /* --- le stazioni --- */
+    const pedane = XF.map((x, f) => { const b = box([46, 92, 58, 46][f], 78, 1.6, new T.MeshLambertMaterial({ color: '#dfe5e1' }), x, YP, 0); b.userData = { tocco: 'fase', f }; return b; });
+    g.add(insieme(box(400, 9, 1, C.grigio, 0, YP, 0, false), ...pedane));
+    g.add(insieme(box(30, 30, 5, C.carta, XF[0], YP, 1.6), box(34, 3, 31, C.blu, XF[0], YP + 30, 1.6), box(22, 1, 3, C.carta, XF[0], YP + 28.2, 24, false), box(22, 1, 3, C.carta, XF[0], YP + 28.2, 17.5, false), box(14, 1, 3, C.carta, XF[0] - 4, YP + 28.2, 11, false)));
+    const scaffale = insieme(); for (const x of [-42, 0, 42]) scaffale.add(box(3, 18, 37, C.blu, XF[1] + x, YP + 29, 1.6, false)); for (const z of [3, 21]) { scaffale.add(box(86, 18, 2, C.carta, XF[1], YP + 29, z)); for (let i = 0; i < 4; i++) if (i !== 2 || z < 10) scaffale.add(box(15, 13, 12, C.kraft, XF[1] - 31 + i * 20.5, YP + 29, z + 2)); } g.add(scaffale);
+    const portale = (y, c) => { const p = insieme(box(6, 5, 30, C.carta, 0, -15, 0), box(6, 5, 30, C.carta, 0, 15, 0), box(10, 38, 8, c, 0, 0, 30)); p.position.set(XF[2], y, 1.6); p.children.forEach(o => o.userData = { tocco: 'baia' }); return p; };
+    const luce = new T.MeshLambertMaterial({ color: C.verde }), baiaA = portale(YP + 18, luce), baiaB = portale(YP - 19, C.verde), sagoma = box(12, 34, 0.8, '#c9d2cd', XF[2], YP - 19, 1.6); sagoma.userData = { tocco: 'baia' }; g.add(insieme(baiaA, baiaB, sagoma));
+    g.add(insieme(box(34, 46, 27, C.carta, XF[3] + 6, YP, 1.6), box(6, 50, 8, C.blu, XF[3] - 13, YP, 21), box(1.5, 13, 18, C.ink, XF[3] - 11.4, YP - 8, 1.6, false)));
+    const merci = new T.Group(), furgoni = [...Array(6)].map(() => { const v = insieme(box(24, 15, 5, C.ink, 0, 0, 3), box(8, 15, 13, C.verde, 15, 0, 3)); v.visible = false; return v; }); merci.add(...furgoni); g.add(insieme(merci));
+
+    /* --- le righe e il modello a stella --- */
+    const foglia = (w, h, disegna, fondo) => { const c = document.createElement('canvas'), q = 4; c.width = w * q; c.height = h * q; const x = c.getContext('2d'), t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return { m: new T.MeshLambertMaterial({ map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 0.34 }), rifai(...a) { x.setTransform(q, 0, 0, q, 0, 0); x.fillStyle = fondo || C.carta; x.fillRect(0, 0, w, h); disegna(x, w, h, ...a); t.needsUpdate = true; } }; };
+    const scrivi = (x, s, px, py, corpo, colore, peso = 700, lato = 'left', largo) => { x.fillStyle = colore; x.textAlign = lato; x.textBaseline = 'alphabetic'; x.font = `${peso} ${corpo}px Schibsted, Arial, sans-serif`; x.fillText(s, px, py, largo); };
+    const lastra = (w, d, h, m, faccia) => { const b = new T.Mesh(cubo(w, d, h), [0, 1, 2, 3, 4, 5].map(i => i === faccia ? m : tinta(C.carta))); b.castShadow = b.receiveShadow = true; b.add(new T.LineSegments(bordi[cubo(w, d, h).uuid] ??= new T.EdgesGeometry(cubo(w, d, h)), linea)); return b; };
+    const tavola = (w, h, nome, tutta) => { const f = foglia(w, h, x => { x.fillStyle = C.verde; x.fillRect(0, 0, w, tutta ? h : 15); scrivi(x, nome, w / 2, tutta ? h / 2 + 5 : 11.5, tutta ? 14 : 11, '#fff', 700, 'center'); }); f.rifai(); return lastra(w, h, 4, f.m, 4); };
+    const fatti = tavola(132, 68, TX.fatti), stella = insieme(), dati = insieme(fatti); fatti.position.set(0, YD, 0.4); g.add(insieme(dati), insieme(stella));
+    const rami = TX.dim.map((n, i) => { const lato = i % 2 ? 1 : -1, y = YD + (i < 2 ? 19 : -19), t = tavola(86, 30, n, true), segno = s => { const f = foglia(11, 11, x => scrivi(x, s, 5.5, s === '*' ? 11.5 : 9, s === '*' ? 14 : 10, C.ink, 700, 'center')); f.rifai(); return lastra(11, 11, 3, f.m, 4); }, r = insieme(box(44, 4, 1.6, C.verde, lato * 88, y, 0.4, false)), uno = segno('1'), molti = segno('*'); t.position.set(lato * 153, y, 0.4); uno.position.set(lato * 102, y, 0.4); molti.position.set(lato * 75, y, 0.4); r.add(uno, molti); stella.add(r, t); return { r, t, k: 0 }; });
+    const posti = [...Array(20)].map((_, i) => { const b = box(28, 7, 1.6, new T.MeshLambertMaterial({ color: CHIARO }), -47.5 + (i % 4) * 31.6, YD + 11.5 - Math.floor(i / 4) * 9.6, 4.4, false); b.visible = false; dati.add(b); return b; }); let giroPosti = 0;
+    const volanti = [...Array(22)].map(() => { const b = box(22, 7, 1.4, new T.MeshLambertMaterial({ color: CHIARO }), 0, 0, 0, false); b.visible = false; b.userData.t = 9; return b; }); g.add(insieme(...volanti));
+    const lancia = (da, a, colore, dura, poi, ritto) => { const b = volanti.find(v => !v.visible); if (!b) return; b.visible = true; b.material.color.set(colore); Object.assign(b.userData, { t: 0, da, a, dura, poi, ritto }); };
+
+    /* --- il report: una pagina vuota, poi i pezzi si staccano dal modello e vanno al loro posto --- */
+    const RW = 440, RH = 184, pagina = new T.Group(), vuota = foglia(RW, RH, x => { x.strokeStyle = '#8fa39b'; x.setLineDash([5, 4]); x.lineWidth = 1.2; for (const [a, b, w, h] of [[8, 8, 424, 30], [8, 46, 104, 47], [8, 99, 104, 47], [118, 46, 170, 100], [294, 46, 138, 100], [8, 154, 424, 20]]) x.strokeRect(a + 1, b + 1, w - 2, h - 2); }, VERO); vuota.rifai();
+    const tavolaReport = lastra(RW, 6, RH, vuota.m, 3); pagina.add(tavolaReport); pagina.position.set(0, YB, 0); g.add(insieme(pagina)); const volo = new T.Group(); g.add(insieme(volo));
+    const pezzo = (sx, su, w, h, quando, disegna, fondo) => { const f = foglia(w, h, disegna, fondo), p = new T.Group(); p.add(lastra(w, 3, h, f.m, 3)); volo.add(p); return { p, f, x: sx + w / 2 - RW / 2, z: RH - su - h, h, quando, k: 0, firma: '' }; };
+    const scheda = (nome, colore) => (x, w, h, v) => { scrivi(x, nome, 8, 14, 8.6, GRIGIO, 600, 'left', w - 14); scrivi(x, v, 8, 38, 25, colore, 800); const l = x.measureText(v).width; scrivi(x, 'min', 12 + l, 38, 11, GRIGIO, 600); };
+    const BASE = 17, SCALA = 0.94, COL = i => -63 + i * 42;
+    const PZ = {
+      dax: pezzo(8, 154, 424, 20, 0.6, (x, w, h, n) => { x.fillStyle = C.ink; x.font = '600 11.5px Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'; x.textAlign = 'left'; x.fillText(TX.dax.slice(0, n), 9, 14); }, '#fffdf2'),
+      titolo: pezzo(8, 8, 424, 30, 0, (x, w, h, s) => scrivi(x, s, 9, 21.5, 19.5, C.ink, 800, 'left', w - 16)),
+      totale: pezzo(8, 46, 104, 47, 2.6, scheda(TX.totale, C.ink)),
+      coda: pezzo(8, 99, 104, 47, 3, scheda(TX.coda, C.ink)),
+      fasi: pezzo(118, 46, 170, 100, 3.6, (x, w, h, [v, ieri]) => { scrivi(x, TX.perFase, 8, 13, 9.5, GRIGIO, 600); x.fillStyle = '#aab3ae'; x.fillRect(8, h - BASE, w - 16, 0.8); fasi.forEach((n, i) => { scrivi(x, n, w / 2 + COL(i), h - 5, 9.2, C.ink, 600, 'center'); const y0 = Math.min(66, ieri[i] * SCALA); if (ieri[i] - v[i] >= 14) { x.strokeStyle = GRIGIO; x.lineWidth = 1; x.setLineDash([3, 2.5]); x.strokeRect(w / 2 + COL(i) - 12, h - BASE - y0, 24, y0); x.setLineDash([]); scrivi(x, `${TX.prima} ${ieri[i]}`, w / 2 + COL(i), h - BASE - y0 - 4, 9, GRIGIO, 600, 'center'); } scrivi(x, v[i], w / 2 + COL(i), h - BASE - Math.min(66, v[i] * SCALA) - 4, 12, C.ink, 800, 'center'); }); }),
+      tempo: pezzo(294, 46, 138, 100, 4.3, (x, w, h, s, ini) => {
+        scrivi(x, TX.nelTempo, 8, 13, 9.5, GRIGIO, 600); scrivi(x, TX.sim, w - 8, h - 5, 7.8, GRIGIO, 600, 'right'); x.fillStyle = '#aab3ae'; x.fillRect(8, h - BASE, w - 16, 0.8); if (s.length < 2) return;
+        const X = t => 9 + (t - ini) / 215 * (w - 40), Y = v => h - BASE - Math.min(100, v) * 0.62;
+        if (deciso > ini) { x.strokeStyle = C.verde; x.setLineDash([3, 2.5]); x.lineWidth = 1; x.beginPath(); x.moveTo(X(deciso), 27); x.lineTo(X(deciso), h - BASE); x.stroke(); x.setLineDash([]); const d = X(deciso) > w * 0.6; scrivi(x, TX.baia, X(deciso) + (d ? -3 : 3), h - BASE - 4, 8.4, C.verde, 700, d ? 'right' : 'left'); }
+        x.strokeStyle = C.ink; x.lineWidth = 2; x.lineJoin = 'round'; x.beginPath(); s.forEach(([t, v], i) => x[i ? 'lineTo' : 'moveTo'](X(t), Y(v))); x.stroke(); const [t, v] = s.at(-1); x.fillStyle = C.ink; x.beginPath(); x.arc(X(t), Y(v), 3, 0, 7); x.fill(); scrivi(x, Math.round(v), X(t) + 6, Y(v) + 4, 12, C.ink, 800);
+      }),
+    };
+    const colonne = [0, 1, 2, 3].map(i => { const b = box(24, 9, 1, new T.MeshLambertMaterial({ color: CHIARO }), COL(i), -6, BASE); b.userData = { tocco: 'fase', f: i }; PZ.fasi.p.add(b); return { b, h: 0, prima: 0 }; });
+    const ordine = box(34, 1.6, 22, C.giallo, 0, 0, 0); ordine.visible = false; g.add(insieme(ordine)); let viaggio = 9;
+
+    /* --- il racconto --- */
+    let cap = 4, tc = 99, auto = false, fuoco = -1; const alti = [1, 1, 1, 1], DURATE = [6.5, 6.5, 6, 10.5], sg = { x: 0, y: 0, w: 480, h: 290, alto: 180, rx: 55, rz: -19 };
+    const VISTE = [{ x: 0, y: YP, w: 480, h: 96, alto: 60, rx: 50, rz: -20 }, { x: 0, y: -44, w: 440, h: 180, alto: 40, rx: 42, rz: -14 }, { x: 0, y: YD + 2, w: 420, h: 96, alto: 20, rx: 36, rz: -9 }, { x: 0, y: YB - 30, w: 462, h: 80, alto: 188, rx: 66, rz: -10 }, { x: 0, y: -2, w: 484, h: 290, alto: 182, rx: 56, rz: -19 }];
+    const vai = n => { cap = n; tc = 0; if (n < 4) fuoco = -1; };
+    const baia = si => { if ((baie === 2) === si) return; if (si) { prima = totale(); colonne.forEach((c, i) => c.prima = minuti(i)); deciso = ora; viaggio = 0; } else deciso = -1; baie = si ? 2 : 1; };
+    const ricomincia = calmo => { for (const s of scatole) if (s.m) merci.remove(s.m); scatole = []; storia.forEach(l => l.length = 0); serie = []; ora = nascita = campione = raccolte = scartate = 0; deciso = -1; avanza(150, 2); avanza(calmo ? 90 : 26, 1); posti.forEach(b => b.visible = !!calmo); volanti.forEach(b => b.visible = false); };
+    avanza(150, 2); avanza(90, 1); posti.forEach(b => b.visible = true);
+    const p3 = new T.Vector3(), tinto = new T.Color();
+    return { g, fondo: 300, sguardo: sg, ovunque: false, etichette: fasi.map((t, i) => ({ x: XF[i], y: YP - 50, t })),
+      inizia(calmo) { ricomincia(calmo); auto = !calmo; vai(calmo ? 4 : 0); if (!calmo) { alti.fill(0, 1); rami.forEach(r => r.k = 0); Object.values(PZ).forEach(p => p.k = 0); Object.assign(sg, VISTE[0]); } else Object.assign(sg, VISTE[4]); },
+      riposa() { auto = false; vai(4); tc = 99; },
+      extra: s => s.bottoni([...TX.cap.map((n, i) => [n, () => { auto = false; vai(i); }, () => cap === i]), [() => baie === 2 ? TX.chiudi : TX.apri, () => { auto = false; baia(baie === 1); }, null, () => cap === 4]]),
+      racconto: () => TX.dice[cap === 4 && baie === 2 ? 5 : cap],
+      stato: () => fuoco >= 0 ? TX.una(fasi[fuoco], Math.round(minuti(fuoco)), Math.round(coda(fuoco))) : cap === 0 ? TX.st[0](scatole.filter(s => s.f === 2 && s.fa < 0).length) : cap === 1 ? TX.st[1](raccolte, scartate) : cap === 2 ? TX.st[2]() : TX.st[3](Math.round(totale()), Math.round(inCoda())),
+      tocca(o) { const u = o.userData; if (u.tocco === 'baia') { auto = false; if (cap !== 4) vai(4); baia(baie === 1); } else if (u.tocco === 'fase') { auto = false; fuoco = fuoco === u.f ? -1 : u.f; } },
+      vivi(dt, t) {
+        tc += dt; if (auto) { if (cap < 4 && tc > DURATE[cap]) vai(cap + 1); else if (cap === 4 && tc > 6) { baia(true); auto = false; } }
+        for (let m = dt * RITMO; m > 0; m -= 0.5) passo(Math.min(m, 0.5));
+        const v = VISTE[cap]; for (const k in sg) sg[k] = segui(sg[k], v[k], dt, 2.6);
+        for (let i = 1; i < 4; i++) alti[i] = verso(alti[i], cap >= i ? 1 : 0, dt * 1.5);
+
+        /* scatole e furgoni */
+        furgoni.forEach(f => f.visible = false); let fila = 0;
+        for (const s of scatole) {
+          const nuova = !s.m; if (nuova) { s.m = box(16, 15, 14, C.kraft, XF[0], YP, 7); merci.add(s.m); } let x, y = YP, z = 1.6;
+          if (s.f === 0) { x = XF[0]; z = 6.6; } else if (s.f === 1) { if (s.fa < 0) x = XF[0] + 40; else { x = XF[1] + (s.posto ? 22 : -22); y = YP - 8; } }
+          else if (s.f === 2) { if (s.fa < 0) { x = 38 - (fila % 5) * 18; z = fila > 4 ? 15.8 : 1.6; fila++; } else { x = XF[2]; y = YP + (s.posto ? -19 : 18); } }
+          else { const k = liscia(s.fa / DURA[3]); x = XF[2] + 26 + k * 88; const f = furgoni[s.posto % 6]; f.visible = true; f.position.set(x, YP, 0); f.scale.setScalar(Math.max(0.01, Math.min(1, (1 - k) * 9))); s.m.scale.setScalar(Math.max(0.01, Math.min(1, (1 - k) * 9))); z = 8.2; x -= 3; }
+          const p = s.m.position; if (nuova) { p.set(x, y, z); s.m.scale.setScalar(0.01); } if (s.f < 3) s.m.scale.setScalar(segui(s.m.scale.x, 1, dt, 9)); const lungo = Math.hypot(x - p.x, y - p.y); p.x = segui(p.x, x, dt, s.f === 3 ? 14 : 8); p.y = segui(p.y, y, dt, s.f === 3 ? 14 : 8); p.z = segui(p.z, z + Math.min(14, lungo * 0.25), dt, 10);
+        }
+        baiaB.scale.z = segui(baiaB.scale.z, baie === 2 && viaggio > 0.8 ? 1 : 0.02, dt, 8); baiaB.visible = baiaB.scale.z > 0.05;
+
+        /* una riga per ogni passaggio, poi dal modello al report */
+        for (const f of righe.splice(0)) {
+          if (alti[1] < 0.6) continue; const sporca = caso() < 0.13, n = giroPosti++ % 20, b = posti[n]; if (!sporca) b.visible = false; raccolte++; if (sporca) scartate++;
+          const a = sporca ? [-40 + caso() * 80, YD, 8] : [b.position.x, b.position.y, 5];
+          lancia([XF[f], YP, 24], a, sporca ? C.rosso : '#8fb0a5', 0.95, () => { if (sporca) lancia(a, [a[0] + (a[0] < 0 ? -70 : 70), YD - 46, 3], C.rosso, 0.8, null); else { b.visible = true; b.material.color.set('#8fb0a5'); if (PZ.fasi.k === 1 && f % 2 === (giroPosti >> 1) % 2) lancia([a[0], a[1], 8], [PZ.fasi.x + COL(f), YB - 14, PZ.fasi.z + 22], '#8fb0a5', 0.8, null, true); } });
+        }
+        for (const b of volanti) { if (!b.visible) continue; const u = b.userData, k = Math.min(1, (u.t += dt) / u.dura), e = liscia(k); b.position.set(u.da[0] + (u.a[0] - u.da[0]) * e, u.da[1] + (u.a[1] - u.da[1]) * e, u.da[2] + (u.a[2] - u.da[2]) * e + Math.sin(k * Math.PI) * 34); b.rotation.x = u.ritto ? e * 1.57 : Math.sin(k * Math.PI) * 0.8; b.scale.setScalar(u.poi === null ? Math.max(0.01, 1 - k * k) : 1); if (k === 1) { b.visible = false; b.scale.setScalar(1); u.poi?.(); } }
+        posti.forEach(b => b.material.color.lerp(tinto.set(CHIARO), 1 - Math.exp(-dt * 2)));
+        dati.scale.z = Math.max(0.01, liscia(alti[1])); dati.visible = alti[1] > 0.01;
+        rami.forEach((r, i) => { r.k = verso(r.k, cap >= 2 && (cap > 2 || tc > 0.4 + i * 0.55) ? 1 : 0, dt * 2.2); const k = liscia(r.k); r.r.visible = r.t.visible = r.k > 0.01; r.t.scale.set(1, 1, Math.max(0.01, k)); r.t.position.z = 0.4 + Math.sin(r.k * Math.PI) * 26; r.r.scale.set(Math.max(0.01, k), 1, 1); });
+
+        /* il report prende i numeri del processo */
+        pagina.scale.z = Math.max(0.01, liscia(alti[3] * 1.1)); pagina.visible = alti[3] > 0.01;
+        const m = [0, 1, 2, 3].map(minuti), tot = Math.round(totale()), peggio = m.indexOf(Math.max(...m)), acceso = fuoco >= 0 ? fuoco : cap === 4 ? 2 : -1, col = fuoco >= 0 && fuoco !== 2 ? C.blu : baie === 2 ? C.verde : C.rosso;
+        const scritti = { dax: Math.floor(Math.max(0, (cap > 3 ? 99 : tc) - 1.3) * 26), titolo: cap < 4 ? TX.domanda : baie === 2 && prima ? (tot < prima - 4 ? TX.dopo(Math.round(prima), tot) : TX.domanda) : peggio === 2 ? TX.trovato(Math.round(m[2] / (totale() || 1) * 100)) : TX.domanda, totale: tot, coda: Math.round(inCoda()), fasi: [m.map(Math.round), colonne.map(c => baie === 2 ? Math.round(c.prima) : 0)], tempo: serie };
+        for (const n in PZ) {
+          const p = PZ[n]; p.k = verso(p.k, cap > 3 || (cap === 3 && tc > 0.7 + p.quando) ? 1 : 0, dt * (cap < 3 ? 3 : 1.25)); p.p.visible = p.k > 0.01; if (!p.p.visible) continue;
+          const e = liscia(p.k); p.p.position.set(p.x * e, YD - p.h * 0.15 * (1 - e) + (YB - 5 - YD) * e, 9 + (p.z - 9) * e + Math.sin(p.k * Math.PI) * 46); p.p.rotation.x = -Math.PI / 2 * (1 - e); p.p.scale.setScalar(0.3 + 0.7 * e);
+          const firma = n === 'tempo' ? `${serie.at(-1)?.[0]}|${deciso}` : String(scritti[n]); if (firma !== p.firma) { p.firma = firma; n === 'tempo' ? p.f.rifai(serie, serie[0]?.[0] ?? 0) : p.f.rifai(scritti[n]); }
+        }
+        colonne.forEach((c, i) => { c.h = segui(c.h, PZ.fasi.k === 1 ? Math.min(66, m[i] * SCALA) : 0, dt, 5); c.b.scale.z = Math.max(0.01, c.h); c.b.material.color.lerp(tinto.set(i === acceso ? col : acceso < 0 ? '#8fa39b' : CHIARO), 1 - Math.exp(-dt * 6)); pedane[i].material.color.lerp(tinto.set(i === acceso ? col : '#dfe5e1'), 1 - Math.exp(-dt * 6)); });
+        luce.color.lerp(tinto.set(cap === 4 && baie === 1 ? C.rosso : C.verde), 1 - Math.exp(-dt * 6));
+
+        /* la decisione torna al processo */
+        viaggio += dt; ordine.visible = viaggio < 0.95; if (ordine.visible) { const e = liscia(viaggio / 0.9); ordine.position.set(-90 + (XF[2] + 90) * e, YB - 12 + (YP - 19 - YB + 12) * e, RH - 30 + (20 - RH + 30) * e + Math.sin(e * Math.PI) * 40); ordine.rotation.x = -e * 1.4; ordine.rotation.z = Math.sin(e * 6) * 0.2; }
+      } };
+  };
+
+  /* ---------------------------------------------------------------- livello agentico: cinque gradini bassi */
+  const livello = () => {
+    const en = inglese(), g = new T.Group(), PASSO = 92, X = i => (i - 2) * PASSO, ALT = i => 7 + i * 9, YV = -30, tinteG = ['#eef2f0', '#dde7e3', '#c2d5ce', '#93b8ac', '#5f9484'];
+    const nomi = en ? ['I ask', 'I delegate', 'I coordinate', 'I build', 'I measure'] : ['Chiedo', 'Affido', 'Coordino', 'Costruisco', 'Misuro'];
+    const detti = en ? ['An assistant writes. I read, correct and use.', 'One agent finishes whole tasks. 46 merged pull requests in Nexus.', 'Claude Code and Codex on the same project. Authors never approve their own work.', 'About 40 MCP tools for the agents, in Agent Mesh.', 'Same job, from 0.802 to 0.062 dollars on a small benchmark. And I know when one agent is enough.']
+      : ['Un assistente scrive. Io leggo, correggo e uso.', 'Un agente porta a termine compiti interi. 46 pull request unite in Nexus.', 'Claude Code e Codex sullo stesso progetto. Chi scrive non si approva da solo.', 'Circa 40 strumenti MCP per gli agenti, in Agent Mesh.', 'Stesso lavoro, da 0,802 a 0,062 dollari in un piccolo benchmark. E so quando basta un agente solo.'];
+    const sopra = [
+      z => { const r = insieme(box(36, 3, 44, C.carta, 0, 0, z)); for (let k = 0; k < 4; k++) r.add(box([26, 22, 26, 15][k], 1, 3.2, k === 1 ? C.rosso : C.grigio, [0, -2, 0, -5.5][k], -2, z + 33 - k * 8, false)); return r; },
+      z => insieme(...[...Array(12)].map((_, k) => { const b = box(34, 26, 2.6, k % 3 ? C.carta : C.ombra, 0, 0, z + k * 2.7); b.rotation.z = (caso() - 0.5) * 0.22; return b; })),
+      z => insieme(...[C.blu, C.rosso, C.giallo].map((c, k) => box(20, 3, 30, c, -26 + k * 26, 0, z))),
+      z => { const r = insieme(box(74, 4, 48, C.ink, 0, 0, z)); for (let k = 0; k < 40; k++) r.add(box(6, 2, 6, [C.giallo, C.carta, C.blu, C.carta, C.rosso][(k * 7 + (k >> 3)) % 5], -30.5 + (k % 8) * 8.7, -3, z + 4 + (k >> 3) * 8.6, false)); return r; },
+      z => { const r = insieme(); for (let k = 0; k < 13; k++) r.add(cono(11, 11, 3.6, C.giallo, -17, 0, z + k * 4, 24)); r.add(cono(11, 11, 3.6, C.verde, 17, 0, z, 24)); return r; },
+    ];
+    for (let i = 0; i < 5; i++) { const b = box(PASSO - 5, 104, ALT(i), tinteG[i], X(i), 0, 0), s = sopra[i](ALT(i)); s.position.set(X(i), 24, 0); const c = insieme(b, s); c.traverse(o => { if (o.isMesh) o.userData = { tocco: 'passo', i }; }); g.add(c); }
+    const io = persona(C.verde, 0, 0); io.position.set(X(0), YV, ALT(0)); g.add(insieme(io));
+    const aerei = [C.giallo, C.blu, C.rosso].map((c, i) => { const a = aereo(c); a.position.set(X(0), 20, 90 + i * 8); g.add(insieme(a)); return a; }), QUANTI = [1, 1, 3, 3, 1];
+    let qui = 0, attesa = 0, da = true;
+    return { g, etichette: nomi.map((t, i) => ({ x: X(i), y: -64, t })), stato: () => `${nomi[qui]}: ${detti[qui][0].toLowerCase()}${detti[qui].slice(1)}`.replace(': claude', ': Claude').replace(': i ', ': I '),
+      inizia() { qui = 0; attesa = 0; da = true; },
+      extra: s => s.bottoni(nomi.map((n, i) => [n, () => { qui = i; da = false; }, () => qui === i])),
+      tocca(o) { if (o.userData.tocco === 'passo') { qui = o.userData.i; da = false; } },
+      vivi(dt, t) {
+        if (da && (attesa += dt) > 4.2) { attesa = 0; qui = (qui + 1) % 5; }
+        const p = io.position, x = X(qui), cammina = Math.abs(x - p.x) > 1; p.x = verso(p.x, x, dt * 130); p.z = segui(p.z, ALT(stringi(Math.round(p.x / PASSO) + 2, 0, 4)), dt, 14) + (cammina ? Math.abs(Math.sin(t * 11)) * 1.6 : 0);
+        aerei.forEach((a, i) => { const si = i < QUANTI[qui], q = a.position, x0 = q.x, y0 = q.y, z0 = q.z, w = t * (1.5 + i * 0.12) + i * 2.1; a.scale.setScalar(Math.max(0.01, segui(a.scale.x, si ? 0.92 : 0.01, dt, 5))); q.set(segui(q.x, X(qui) + Math.cos(w) * 30, dt, 5), segui(q.y, 18 + Math.sin(w) * 26, dt, 5), segui(q.z, ALT(qui) + 66 + Math.sin(w * 1.7) * 5, dt, 5)); punta(a, q.x - x0, q.y - y0, q.z - z0, dt); });
       } };
   };
 
@@ -266,5 +411,5 @@ window.MODELLI = (T, strumenti) => {
       vivi(dt) { if (corre) { mese = Math.min(FINE, mese + dt * FINE / 9); if (mese === FINE) corre = false; if (cursore) cursore.value = mese / FINE * 1000; } let a = 0, b = N; while (a < b) { const m = (a + b) >> 1; giorni[m] <= mese ? a = m + 1 : b = m; } vis = sfere.count = a; } };
   };
 
-  return { C, aereo, punta, box, tinta, crea: { logistica, produzione, powerbi, mesh, nexus, mappa, flegrei } };
+  return { C, aereo, punta, box, tinta, crea: { logistica, produzione, powerbi, livello, mesh, nexus, mappa, flegrei } };
 };

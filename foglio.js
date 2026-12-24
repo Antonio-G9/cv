@@ -66,7 +66,7 @@
   };
   const sorvolo = () => Math.max(0, posto($('.corpo')).y + $('.corpo').offsetHeight - foglio.offsetWidth * 1.35); // sul telefono la camera scorre lungo il foglio
   const miraTutto = () => { const w = foglio.offsetWidth, intero = foglio.offsetHeight, stretto = W < 900, h = stretto ? Math.min(intero, w * 2) : intero, rz = (stretto ? -20 : -36) + orbita.rz, rx = 54 + orbita.rx, m = stretto ? -W * 0.14 : 10; return { k: 1, rx, rz, px: w / 2, py: h / 2 + (stretto ? stringi(orbita.y, 0, sorvolo()) : 0), ...adatta(w, h, 60, rx, rz, [m, stretto ? 20 : 4, m, barra.hidden ? 4 : barra.offsetHeight + 10], 1.6) }; };
-  const miraVoce = v => () => { const r = posto(v.vano || v.el.querySelector('ol')), rx = (v.modello?.inclina || (v.vano ? 54 : 50)) + orbita.rx, rz = (v.vano ? -24 : -20) + orbita.rz; return { k: 1, rx, rz, px: r.x + r.w / 2, py: r.y + r.h / 2, ...adatta(r.w * 1.02, v.vano ? altoVano(v) : r.h, v.vano ? r.w * 0.24 : 150, rx, rz, W < 900 ? [6, 24, 6, barra.offsetHeight + 24] : [70, 60, 70, barra.offsetHeight + 60], 2.1) }; };
+  const miraVoce = v => () => { const r = posto(v.vano), g = v.modello?.sguardo, e = r.w / 512, rx = (g?.rx || v.modello?.inclina || 54) + orbita.rx, rz = (g?.rz ?? -24) + orbita.rz; return { k: 1, rx, rz, px: r.x + r.w / 2 + (g ? g.x * e : 0), py: r.y + r.h / 2 - (g ? g.y * e : 0), ...adatta(g ? g.w * e : r.w * 1.02, g ? g.h * e : altoVano(v), (g ? g.alto : 123) * e, rx, rz, W < 900 ? [6, 24, 6, barra.offsetHeight + 24] : [70, 60, 70, barra.offsetHeight + 60], 2.1) }; };
 
   const m1 = T && new T.Matrix4(), m2 = T && new T.Matrix4(), tmp = T && new T.Matrix4(), S = T && new T.Matrix4().makeScale(1, -1, 1), p3 = T && new T.Vector3();
   const composta = (ry, alza) => m1.makeTranslation(cam.ox, cam.oy, alza).multiply(tmp.makeRotationY(ry * RAD)).multiply(tmp.makeRotationX(cam.rx * RAD)).multiply(tmp.makeRotationZ(cam.rz * RAD)).multiply(tmp.makeScale(cam.s, cam.s, cam.s)).multiply(tmp.makeTranslation(-cam.px, -cam.py, 0));
@@ -88,7 +88,7 @@
     foglio3.matrix.copy(S).multiply(mat).multiply(S); foglio3.matrixWorldNeedsUpdate = true;
     for (const v of voci) aggiorna(v, dt);
     if (squadra) squadra.vivi(dt);
-    const f = aperta?.vano ? posto(aperta.vano) : { x: 0, y: cam.py - 700, w: foglio.offsetWidth, h: 1400 }, cx = f.x + f.w / 2, cy = -(f.y + f.h / 2), R = aperta?.vano ? 420 : 900, sc = cam.s;
+    const f = aperta ? posto(aperta.vano) : { x: 0, y: cam.py - 700, w: foglio.offsetWidth, h: 1400 }, cx = f.x + f.w / 2, cy = -(f.y + f.h / 2), R = aperta ? 420 : 900, sc = cam.s;
     luce.target.position.set(cx, cy, 0); luce.position.set(cx - 640, cy - 430, 1080); const o = luce.shadow.camera; o.left = o.bottom = -R * sc; o.right = o.top = R * sc; o.near = 100 * sc; o.far = 3200 * sc; o.updateProjectionMatrix();
     if (stato !== 'gira') resa.render(scena3, camera); else resa.clear();
     /* 3. il tappetino */
@@ -101,25 +101,15 @@
 
   /* ---------- le voci che si alzano ---------- */
   const voci = resa ? $$('[data-modello]').map(el => ({ el, nome: el.dataset.modello, o: 0, a: 0 })) : []; let aperta = null;
-  const scala = resa && (() => { // i cinque gradini: il testo vero sale, sotto crescono le pareti di carta
-    const li = $$('.livello li'), g = new T.Group(), foro = new T.MeshBasicMaterial({ color: 0, opacity: 0, blending: T.NoBlending }), tinte = ['#e8ece9', '#cfdcd6', '#9dbdb2', '#4f8f7e', '#0f5a49'];
-    const pezzi = li.map((e, i) => { const geo = new T.BoxGeometry(1, 1, 1).translate(0.5, -0.5, 0.5); const muro = new T.Mesh(geo, [0, 1, 2, 3].map(() => M.tinta(tinte[i])).concat(new T.MeshBasicMaterial({ visible: false }), M.tinta('#fff'))); muro.castShadow = muro.receiveShadow = true; const cima = new T.Mesh(new T.PlaneGeometry(1, 1).translate(0.5, -0.5, 0), foro); g.add(muro, cima); return { e, muro, cima }; });
-    const a = M.aereo('#f7c325'); g.add(a); foglio3.add(g); g.visible = false;
-    return { vivi(k) {
-      g.visible = k > 0.001;
-      pezzi.forEach(({ e, muro, cima }, i) => { const s = salita(k, i, 5), alto = s * (W < 900 ? 6 + i * 9 : 22 + i * 26); if (k < 0.001) { e.style.transform = ''; return; } const r = posto(e); e.style.transform = `translateZ(${alto}px)`; muro.position.set(r.x, -r.y, 0); muro.scale.set(r.w, r.h, Math.max(0.01, alto)); cima.position.set(r.x, -r.y, alto + 0.05); cima.scale.set(r.w, r.h, 1); });
-      const r = posto(li[4]), t = tempo; a.scale.setScalar(Math.max(0.001, stringi(k * 3 - 2)) * (W < 900 ? 0.7 : 1.2)); a.position.set(r.x + r.w * 0.55 + Math.cos(t) * 26, -r.y - r.h * 0.5 + Math.sin(t) * 26, 205 + Math.sin(t * 2.1) * 7); a.rotation.set(0.35, 0, t + Math.PI / 2);
-    } };
-  })();
+  const ALTO = 236; // profondità normale di una scena, su 512 di larghezza
   const salita = (k, i, n) => { const x = stringi(k * 1.6 - i / n * 0.6); return x <= 0 ? 0 : 1 + 2.1 * (x - 1) ** 3 + 1.1 * (x - 1) ** 2; };
-  const monta = v => { if (v.modello || v.nome === 'livello') return; seme = 11 + v.nome.length; v.modello = M.crea[v.nome](); v.modello.g.visible = false; foglio3.add(v.modello.g); v.modello.pezzi = v.modello.g.children.length; v.modello.g.children.forEach((c, i) => { c.userData.ordine = i; }); if (v.vano && v.modello.etichette) v.vano.replaceChildren(...v.modello.etichette.map(e => { const s = document.createElement('span'); s.textContent = e.t; s.style.transform = `translate(-50%,-50%)`; s.dataset.x = e.x; s.dataset.y = e.y; s.dataset.fine = e.fine ? 1 : ''; return s; })); };
+  const monta = v => { if (v.modello) return; seme = 11 + v.nome.length; v.modello = M.crea[v.nome](); v.modello.g.visible = false; foglio3.add(v.modello.g); v.modello.pezzi = v.modello.g.children.length; v.modello.g.children.forEach((c, i) => { c.userData.ordine = i; }); if (v.vano && v.modello.etichette) v.vano.replaceChildren(...v.modello.etichette.map(e => { const s = document.createElement('span'); s.textContent = e.t; s.style.transform = `translate(-50%,-50%)`; s.dataset.x = e.x; s.dataset.y = e.y; s.dataset.fine = e.fine ? 1 : ''; return s; })); };
   const smonta = v => { if (v.modello) { foglio3.remove(v.modello.g); v.modello = null; v.vano?.replaceChildren(); } };
   const aggiorna = (v, dt) => {
     const k = Math.max(v.o, v.a);
-    if (v.nome === 'livello') { if (k > 0 || v.era) scala.vivi(k); v.era = k > 0; return; }
     if (!v.modello) return; const g = v.modello.g; g.visible = k > 0.002; if (!g.visible) return;
     const r = v.o > 0 ? posto(v.vano) : posto(v.el), e = v.o > 0 ? r.w / 512 : Math.min(0.54, r.w / 640);
-    if (v.o > 0) g.position.set(r.x + r.w / 2, -(r.y + r.h / 2), 0.4); else g.position.set(r.x + r.w - 262 * e, -(r.y + r.h / 2 + 4), 0.4);
+    if (v.o > 0) g.position.set(r.x + r.w / 2, -(r.y + r.h / 2), 0.4); else g.position.set(r.x + r.w - 262 * e, -(r.y + r.h / 2 + 4) + ((v.modello.fondo || ALTO) - ALTO) / 2 * e, 0.4);
     g.scale.setScalar(e); const n = v.modello.pezzi;
     if (v.modello.alza) v.modello.alza(k); else for (const c of g.children) c.scale.z = Math.max(0.002, salita(k, c.userData.ordine ?? 0, n));
     if (v.o > 0) for (const s of v.vano.children) { s.style.opacity = stringi(v.o * 3 - 2); s.style.transform = `translate(${s.dataset.fine ? '-100%' : '-50%'},-50%) translate(${s.dataset.x * e}px,${-s.dataset.y * e}px)`; }
@@ -127,17 +117,16 @@
   };
   let finoA = 0;
 
-  const ALTO = 236;
   const apri = async v => {
-    if (stato === 'cerca' || stato === 'gira' || aperta === v) return; monta(v); inPiedi(); azzeraOrbita(); fretta = 0; finoA = tempo + 12;
+    if (stato === 'cerca' || stato === 'gira' || aperta === v) return; monta(v); v.modello.inizia?.(calmo); inPiedi(); azzeraOrbita(); fretta = 0; finoA = tempo + 12;
     const vecchia = aperta, eraTutto = stato === 'tutto'; aperta = v; stato = 'aperto'; mostraBarra(v.nome, v); radice.classList.add('scenico'); v.bottone.setAttribute('aria-expanded', 'true');
     if (vecchia) chiudiVoce(vecchia, 650); if (eraTutto) abbassa(500);
-    const da0 = v.o; if (v.vano) v.vano.style.height = '0px';
-    anima(vecchia ? 1000 : 1150, k => { if (aperta !== v) return; if (v.vano) v.vano.style.height = Math.max(misto(0, altoVano(v), dolce(stringi(k * 1.7))), da0 * altoVano(v)) + 'px'; v.o = Math.max(da0, 0.001, stringi(k * 1.4 - 0.4)); });
+    const da0 = v.o; v.vano.style.height = '0px';
+    anima(vecchia ? 1000 : 1150, k => { if (aperta !== v) return; v.vano.style.height = Math.max(misto(0, altoVano(v), dolce(stringi(k * 1.7))), da0 * altoVano(v)) + 'px'; v.o = Math.max(da0, 0.001, stringi(k * 1.4 - 0.4)); });
     await inquadra(miraVoce(v), vecchia ? 1000 : 1050);
   };
-  const altoVano = v => ALTO * v.vano.offsetWidth / 512 + 14;
-  const chiudiVoce = (v, ms) => { const a = v.o, h = v.vano?.offsetHeight || 0; v.bottone.setAttribute('aria-expanded', 'false'); return anima(ms, k => { if (aperta === v) return; v.o = a * (1 - dolce(stringi(k * 1.5))); if (v.vano) v.vano.style.height = h * (1 - dolce(k)) + 'px'; if (k === 1) { v.o = 0; if (v.vano) { v.vano.style.height = ''; for (const s of v.vano.children) s.style.opacity = 0; } } }); };
+  const altoVano = v => (v.modello?.fondo || ALTO) * v.vano.offsetWidth / 512 + 14;
+  const chiudiVoce = (v, ms) => { const a = v.o, h = v.vano.offsetHeight; v.bottone.setAttribute('aria-expanded', 'false'); return anima(ms, k => { if (aperta === v) return; v.o = a * (1 - dolce(stringi(k * 1.5))); v.vano.style.height = h * (1 - dolce(k)) + 'px'; if (k === 1) { v.o = 0; v.modello?.riposa?.(); v.vano.style.height = ''; for (const s of v.vano.children) s.style.opacity = 0; } }); };
   const chiudi = async (fuoco = true) => {
     if (stato !== 'aperto' && stato !== 'tutto') return; const v = aperta; aperta = null; barra.hidden = true; stato = 'torna'; radice.classList.remove('scenico');
     if (v) chiudiVoce(v, 850); else abbassa(900);
@@ -154,15 +143,20 @@
   const azzeraOrbita = () => { orbita = { rz: 0, rx: 0, y: 0 }; };
 
   /* ---------- barra ---------- */
+  let segna = () => {};
   const mostraBarra = (nomeM, v) => {
-    const [t, d] = X.modelli[lingua][nomeM]; $('#b-titolo').textContent = t; $('#b-testo').textContent = d; $('#b-stato').textContent = ''; const ex = $('#b-extra'); ex.replaceChildren(); $('#b-prima').hidden = $('#b-dopo').hidden = !v; barra.hidden = false;
+    const [t, d] = X.modelli[lingua][nomeM]; $('#b-titolo').textContent = t; $('#b-testo').textContent = v?.modello.racconto?.() || d; $('#b-stato').textContent = ''; const ex = $('#b-extra'); ex.replaceChildren(); segna = () => {}; $('#b-prima').hidden = $('#b-dopo').hidden = !v; barra.hidden = false;
     v?.modello?.extra?.({
-      bottoni: l => { const tutti = l.map(([n, f, att]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = () => { f(); finoA = tempo + 12; segna(); }; ex.append(b); return [b, att]; }); const segna = () => tutti.forEach(([b, a]) => a && b.setAttribute('aria-pressed', a())); segna(); },
+      bottoni: l => { // [nome, azione, è acceso?, si vede?]; il nome può cambiare
+        const tutti = l.map(([n, f, att, vede]) => { const b = document.createElement('button'); b.type = 'button'; b.onclick = () => { f(); finoA = tempo + 12; segna(); }; ex.append(b); return [b, n, att, vede]; });
+        segna = () => tutti.forEach(([b, n, a, vede]) => { const t = typeof n === 'function' ? n() : n; if (b.textContent !== t) b.textContent = t; if (a) b.setAttribute('aria-pressed', a()); if (vede) b.hidden = !vede(); }); segna();
+      },
       cursore: (n, a, b, f) => { const i = document.createElement('input'); Object.assign(i, { type: 'range', min: a, max: b, value: a, id: 'b-cursore' }); i.setAttribute('aria-label', n); i.oninput = () => f(+i.value); ex.append(i); return i; },
     });
+    barra.classList.toggle('larga', ex.children.length > 4);
   };
-  setInterval(() => { const s = aperta?.modello?.stato?.(); if (s && $('#b-stato').textContent !== s) $('#b-stato').textContent = s; }, 250);
-  $('#b-stato').removeAttribute('role');
+  const scriviIn = (e, s) => { if (s && e.textContent !== s) e.textContent = s; };
+  setInterval(() => { const m = aperta?.modello; if (!m) return; scriviIn($('#b-stato'), m.stato?.()); scriviIn($('#b-testo'), m.racconto?.()); segna(); }, 250);
   const scorri = d => { const i = voci.indexOf(aperta); if (i >= 0) apri(voci[(i + d + voci.length) % voci.length]); };
   $('#b-prima').onclick = () => scorri(-1); $('#b-dopo').onclick = () => scorri(1); $('#b-chiudi').onclick = () => chiudi();
   addEventListener('keydown', e => { if (e.target.closest?.('textarea,input')) return; if (e.key === 'Escape') { chiudi(); slip.classList.remove('aperto'); } else if (aperta && e.key === 'ArrowRight') scorri(1); else if (aperta && e.key === 'ArrowLeft') scorri(-1); });
@@ -236,7 +230,7 @@
   const finisciIntro = () => { if (!intro) return; intro = false; stato = 'tutto'; fretta = 2.2; chiudi(false).then(() => fretta = 0); };
   const apertura = async () => { intro = true; await sollevaTutto(1700); if (intro) await pausa(innerWidth < 900 ? 2300 : 1500); if (intro) { finisciIntro(); fretta = 0; } };
 
-  for (const v of voci) { const b = document.createElement('button'); b.type = 'button'; b.className = 'solleva'; b.setAttribute('aria-expanded', 'false'); v.bottone = b; v.el.querySelector('.capo').append(b); if (v.nome !== 'livello') { v.vano = document.createElement('div'); v.vano.className = 'vano'; v.el.append(v.vano); } b.onclick = () => apri(v); }
+  for (const v of voci) { const b = document.createElement('button'); b.type = 'button'; b.className = 'solleva'; b.setAttribute('aria-expanded', 'false'); v.bottone = b; v.el.querySelector('.capo').append(b); v.vano = document.createElement('div'); v.vano.className = 'vano'; v.el.append(v.vano); b.onclick = () => apri(v); }
   $('#tutto').hidden = !resa; $('#apri-annuncio').hidden = false; slip.hidden = false; traduci(richiesta.get('lingua') === 'en' ? 'en' : 'it');
   window.cv = { apri: n => apri(voci.find(v => v.nome === n)), chiudi, sollevaTutto, cerca: t => cerca(leggi(t)), stato: () => ({ stato, moti: moti.size, cam: { ...cam } }), voci,
     /* Prova: fa correre una scena per s secondi e controlla che niente sparisca nel nulla. */

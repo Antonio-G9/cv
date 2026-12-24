@@ -38,17 +38,6 @@
     <p data-t="profilo-testo">Undici anni fra logistica e produzione, poi i dati. Oggi sviluppo report e custom visual Power BI in azienda e, nei progetti personali, dirigo più agenti AI che scrivono codice, lo provano e se lo rivedono a vicenda. Le decisioni e l'approvazione finale restano mie.</p>
   </section>
 
-  <section class="voce livello" data-modello="livello">
-    <div class="capo"><h2 data-t="livello">Livello agentico</h2></div>
-    <ol>
-      <li class="riga" id="r-chiedo"><h3 data-t="p1">Chiedo</h3><p data-t="p1t">Un assistente scrive, io leggo, correggo e uso.</p></li>
-      <li class="riga" id="r-affido"><h3 data-t="p2">Affido</h3><p data-t="p2t">Compiti interi a un agente: 46 pull request unite in Nexus.</p></li>
-      <li class="riga" id="r-coordino"><h3 data-t="p3">Coordino</h3><p data-t="p3t">Claude Code e Codex sullo stesso progetto. Chi scrive non si approva da solo.</p></li>
-      <li class="riga" id="r-costruisco"><h3 data-t="p4">Costruisco</h3><p data-t="p4t">Agent Mesh: circa 40 strumenti MCP, 90 pull request unite, 3.041 test superati.</p></li>
-      <li class="riga" id="r-misuro"><h3 data-t="p5">Misuro</h3><p data-t="p5t">Stesso lavoro, costo ridotto del 92% su un piccolo benchmark. So anche quando basta un agente solo.</p></li>
-    </ol>
-  </section>
-
   <div class="colonne">
     <div class="corpo">
       <section>
@@ -58,6 +47,7 @@
           <p class="dove">Maurelli Distribuzione S.p.A.</p>
           <ul>
             <li class="riga" id="r-dashboard" data-t="e1a">Dashboard Power BI, modellazione e pulizia dei dati</li>
+            <li class="riga" id="r-processi" data-t="e1d">Analisi dei processi, costruzione dei report, storytelling dei dati</li>
             <li class="riga" id="r-visual" data-t="e1b">Layout in HTML e CSS per custom visual</li>
             <li class="riga" id="r-report" data-t="e1c">Distribuzione della reportistica, revisione UI/UX</li>
           </ul>
@@ -83,9 +73,17 @@
       </section>
       <section>
         <h2 data-t="progetti">Progetti personali</h2>
+        <article class="voce" data-modello="livello">
+          <div class="capo"><h3 data-t="livello">Livello agentico</h3><span class="quando">Claude Code, Codex, MCP</span></div>
+          <ul>
+            <li class="riga" id="r-affido" data-t="p2">Affido compiti interi a un agente: 46 pull request unite in Nexus</li>
+            <li class="riga" id="r-coordino" data-t="p3">Coordino più agenti insieme: chi scrive non si approva da solo</li>
+            <li class="riga" id="r-misuro" data-t="p5">Misuro: costo ridotto del 92% in un piccolo benchmark, stesso esito</li>
+          </ul>
+        </article>
         <article class="voce" data-modello="mesh">
           <div class="capo"><h3>Agent Mesh</h3><span class="quando">Python, MCP, Git</span></div>
-          <p class="riga" id="r-mesh" data-t="g1">Più agenti sullo stesso progetto senza conflitti: compiti, copie isolate, test, revisione, unione. Sceglie da sé fra un agente solo e una squadra.</p>
+          <p class="riga" id="r-mesh" data-t="g1">Più agenti sullo stesso progetto senza conflitti. Sceglie da sé fra un agente solo e una squadra. Circa 40 strumenti MCP, 90 pull request unite, 3.041 test.</p>
         </article>
         <article class="voce" data-modello="nexus">
           <div class="capo"><h3>Nexus</h3><span class="quando">Python, DuckDB, FastAPI</span></div>
@@ -159,7 +157,7 @@
 </form>
 
 <div id="barra" hidden>
-  <div><h2 id="b-titolo"></h2><p id="b-testo"></p><p id="b-stato" role="status"></p></div>
+  <div><h2 id="b-titolo"></h2><p id="b-testo" role="status"></p><p id="b-stato"></p></div>
   <div id="b-extra"></div>
   <div class="passi"><button type="button" id="b-prima" data-t="prima">Precedente</button><button type="button" id="b-dopo" data-t="dopo">Successivo</button><button type="button" id="b-chiudi" data-t="richiudi">Richiudi</button></div>
 </div>
