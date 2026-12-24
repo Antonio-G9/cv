@@ -15,8 +15,8 @@ window.TESTI = {
     prima: 'Previous', dopo: 'Next', richiudi: 'Fold back',
   },
   ui: {
-    it: { solleva: 'Solleva', altra: 'English', pdf: 'Antonio-Granata-CV-IT.pdf', cerca: 'Cerca', rivede: 'Rivede', lavoro: 'Gli agenti stanno cercando…', esito: (a, b) => `Dimostrati ${a} requisiti su ${b}.`, uno: 'Dimostrato 1 requisito su 1.', nulla: 'Non ho riconosciuto requisiti. Prova con parole come SQL, logistica o report.', manca: 'non è nel CV', stampa: 'Stampa questa versione', link: 'Copia il link', copiato: 'Link copiato', azzera: 'Azzera', oltreB1: 'Inglese: il mio è B1' },
-    en: { solleva: 'Lift', altra: 'Italiano', pdf: 'Antonio-Granata-CV-EN.pdf', cerca: 'Searches', rivede: 'Reviews', lavoro: 'The agents are searching…', esito: (a, b) => `${a} of ${b} requirements proven.`, uno: '1 of 1 requirements proven.', nulla: 'No requirements recognised. Try words like SQL, logistics or reports.', manca: 'not in this CV', stampa: 'Print this version', link: 'Copy the link', copiato: 'Link copied', azzera: 'Reset', oltreB1: 'English: mine is B1' },
+    it: { solleva: 'Solleva', altra: 'English', pdf: 'Antonio-Granata-CV-IT.pdf', cerca: 'Cerca', rivede: 'Rivede', lavoro: 'Gli agenti stanno cercando…', esito: (a, b) => `Dimostrati ${a} requisiti su ${b}.`, uno: 'Dimostrato 1 requisito su 1.', nulla: 'Non ho riconosciuto requisiti. Prova con parole come SQL, logistica o report.', manca: 'non è nel CV', stampa: 'Stampa questa versione', link: 'Copia il link', copiato: 'Link copiato', azzera: 'Azzera', oltreB1: 'Inglese: il mio è B1', invito: 'tocca per le prove', prova: (a, b) => `${a} di ${b}` },
+    en: { solleva: 'Lift', altra: 'Italiano', pdf: 'Antonio-Granata-CV-EN.pdf', cerca: 'Searches', rivede: 'Reviews', lavoro: 'The agents are searching…', esito: (a, b) => `${a} of ${b} requirements proven.`, uno: '1 of 1 requirements proven.', nulla: 'No requirements recognised. Try words like SQL, logistics or reports.', manca: 'not in this CV', stampa: 'Print this version', link: 'Copy the link', copiato: 'Link copied', azzera: 'Reset', oltreB1: 'English: mine is B1', invito: 'tap for proof', prova: (a, b) => `${a} of ${b}` },
   },
   modelli: {
     it: {
@@ -43,6 +43,12 @@ window.TESTI = {
     },
   },
   /* [chiave, cosa cerca nell'annuncio, nome it, nome en, righe del CV che lo dimostrano] */
+  /* competenza: le righe del CV che la dimostrano, nell'ordine della pagina. Senza una riga che la dimostri, una competenza non è toccabile. */
+  prove: {
+    powerbi: ['dashboard', 'nativi', 'bi-agenti', 'interfacce', 'microsoft'], excel: ['interfacce', 'gestionale', 'piani'],
+    agenti: ['bi-agenti', 'prototipi', 'rpa', 'estensioni', 'mesh'], sql: ['piani', 'epicode'], python: ['mesh', 'nexus', 'epicode'],
+    ux: ['nativi', 'visual', 'report'], web: ['visual', 'questo', 'mappa'],
+  },
   regole: [
     ['power-bi', /power ?bi/, 'Power BI', 'Power BI', ['powerbi', 'dashboard', 'bi-agenti', 'microsoft']],
     ['dax', /\bdax\b/, 'DAX', 'DAX', ['powerbi']],

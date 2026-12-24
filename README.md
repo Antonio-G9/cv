@@ -8,6 +8,7 @@ Un CV normale su un foglio A4, che si comporta come un libro pop-up. All'apertur
 - scegliere una **richiesta** (un report, una mappa 3D, un agente che muove il cursore, la lavagna degli agenti, i terremoti, questo CV) e vederla costruire con lo stesso metodo: obiettivo, vincoli, prove, revisione, misura;
 - seguire un lavoro di **Agent Mesh** dall'obiettivo al risultato: tre agenti costruiscono le parti di un mulino in copie isolate, le prove ne rimandano indietro una, un quarto agente le rivede e il mulino gira solo quando tutto è unito;
 - **incollare un annuncio**: tre aeroplanini cercano le prove e le righe giuste si staccano dal foglio, con l'elenco di ciò che manca;
+- **toccare una competenza**: si alzano le righe del foglio che la dimostrano, una per una. Quali righe, lo dice `prove` in `testi.js`;
 - **stampare** la versione evidenziata o copiarne il link;
 - **girare il foglio** in inglese;
 - scaricare il PDF di una pagina.

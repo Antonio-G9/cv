@@ -64,6 +64,16 @@ aside p{color:var(--grigio)}
 .riga.trovata{background:var(--tinta,var(--evid));box-shadow:5px 0 0 var(--tinta,var(--evid)),-5px 0 0 var(--tinta,var(--evid))}
 .lettera{position:absolute;inset:0;color:var(--verde)}
 
+/* competenze da toccare: tutta la scheda risponde, non solo il nome */
+@media screen{
+ .competenze .riga:has(.prova){position:relative}
+ .prova{text-align:left;font-weight:700;text-decoration:underline;text-decoration-color:#0f5a4980;text-decoration-thickness:1px;text-underline-offset:3px}
+ .prova::after{content:"";position:absolute;inset:-5px -6px;z-index:1}
+ .competenze .riga:hover .prova,.prova[aria-pressed=true]{text-decoration-color:var(--verde);text-decoration-thickness:2px}
+ .competenze h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}
+ .competenze h2[data-invito]::after{content:attr(data-invito);font-size:13px;font-weight:400;letter-spacing:0;color:var(--grigio)}
+}
+
 /* comandi appoggiati sul tappetino */
 #comandi{position:fixed;z-index:6;left:24px;top:28px;display:grid;justify-items:start;gap:2px;color:#fff;font-weight:600;font-size:16px}
 #comandi :is(a,button){display:flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:#fff8;text-underline-offset:4px}

@@ -120,7 +120,7 @@
   const SVELTO = 1.9; // quanto corrono le scene rispetto ai loro secondi
 
   const apri = async v => {
-    if (stato === 'cerca' || stato === 'gira' || aperta === v) return; monta(v); v.modello.inizia?.(calmo); inPiedi(); azzeraOrbita(); fretta = 0; finoA = tempo + 12;
+    if (stato === 'cerca' || stato === 'gira' || aperta === v) return; spegni(false); monta(v); v.modello.inizia?.(calmo); inPiedi(); azzeraOrbita(); fretta = 0; finoA = tempo + 12;
     const vecchia = aperta, eraTutto = stato === 'tutto'; aperta = v; stato = 'aperto'; mostraBarra(v.nome, v); radice.classList.add('scenico'); v.bottone.setAttribute('aria-expanded', 'true');
     if (vecchia) chiudiVoce(vecchia, 450); if (eraTutto) abbassa(400);
     const da0 = v.o; v.vano.style.height = '0px';
@@ -141,7 +141,7 @@
   const nomeAlto = k => { if (k <= 0) { nome.style.transform = ''; nome.querySelectorAll('.lettera').forEach(e => e.remove()); return; } if (!nome.querySelector('.lettera')) for (let i = 1; i <= 26; i++) { const s = document.createElement('span'); s.className = 'lettera'; s.setAttribute('aria-hidden', 'true'); s.textContent = nome.firstChild.textContent; nome.append(s); } const h = 34 * k; nome.style.transformStyle = 'preserve-3d'; nome.style.transform = `translateZ(${h}px)`; nome.querySelectorAll('.lettera').forEach((s, i) => s.style.transform = `translateZ(${-(i + 1) * h / 26}px)`); };
   const applicaTutto = k => { livelloTutto = k; voci.forEach((v, i) => { v.a = stringi(k * 1.7 - i / voci.length * 0.7); }); nomeAlto(dolce(stringi(k * 1.4))); strisce.forEach((e, i) => { const s = stringi(k * 1.8 - i / strisce.length * 0.8), h = dolce(s) * 9; if (e.classList.contains('trovata')) return; e.classList.toggle('su', h > 0.5); e.style.setProperty('--h', h.toFixed(1) + 'px'); }); };
   const abbassa = ms => { const a = livelloTutto; return anima(ms, k => applicaTutto(a * (1 - dolce(k)))); };
-  const sollevaTutto = async (ms = 1100) => { if (stato !== 'piano') return; voci.forEach(monta); inPiedi(); azzeraOrbita(); fretta = 0; finoA = tempo + 12; stato = 'tutto'; radice.classList.add('scenico'); anima(ms, k => { if (stato === 'tutto') applicaTutto(k); }); await inquadra(miraTutto, ms); };
+  const sollevaTutto = async (ms = 1100) => { if (stato !== 'piano') return; spegni(false); voci.forEach(monta); inPiedi(); azzeraOrbita(); fretta = 0; finoA = tempo + 12; stato = 'tutto'; radice.classList.add('scenico'); anima(ms, k => { if (stato === 'tutto') applicaTutto(k); }); await inquadra(miraTutto, ms); };
   const azzeraOrbita = () => { orbita = { rz: 0, rx: 0, y: 0 }; };
 
   /* ---------- barra ---------- */
@@ -159,9 +159,9 @@
   };
   const scriviIn = (e, s) => { if (s && e.textContent !== s) e.textContent = s; };
   setInterval(() => { const m = aperta?.modello; if (!m) return; scriviIn($('#b-stato'), m.stato?.()); scriviIn($('#b-testo'), m.racconto?.()); segna(); }, 120);
-  const scorri = d => { const i = voci.indexOf(aperta); if (i >= 0) apri(voci[(i + d + voci.length) % voci.length]); };
-  $('#b-prima').onclick = () => scorri(-1); $('#b-dopo').onclick = () => scorri(1); $('#b-chiudi').onclick = () => chiudi();
-  addEventListener('keydown', e => { if (e.target.closest?.('textarea,input')) return; if (e.key === 'Escape') { chiudi(); slip.classList.remove('aperto'); } else if (aperta && e.key === 'ArrowRight') scorri(1); else if (aperta && e.key === 'ArrowLeft') scorri(-1); });
+  const scorri = d => { if (prova) { mostraProva(prova.i + d); return; } const i = voci.indexOf(aperta); if (i >= 0) apri(voci[(i + d + voci.length) % voci.length]); };
+  $('#b-prima').onclick = () => scorri(-1); $('#b-dopo').onclick = () => scorri(1); $('#b-chiudi').onclick = () => prova ? spegni() : chiudi();
+  addEventListener('keydown', e => { if (e.target.closest?.('textarea,input')) return; if (e.key === 'Escape') { if (prova) spegni(); else chiudi(); slip.classList.remove('aperto'); } else if ((aperta || prova) && e.key === 'ArrowRight') scorri(1); else if ((aperta || prova) && e.key === 'ArrowLeft') scorri(-1); });
 
   /* ---------- mano: girare intorno e toccare ---------- */
   let trascina = null, ruota = 0; const raggio = T && new T.Raycaster();
@@ -172,16 +172,20 @@
   addEventListener('wheel', e => { if (intro) { finisciIntro(); return; } if (stato !== 'aperto' && stato !== 'tutto') return; ruota += Math.abs(e.deltaY); if (ruota > 160) { ruota = 0; chiudi(false); } }, { passive: true });
 
   /* ---------- lingua: il foglio si gira ---------- */
+  for (const id in X.prove) { // il nome della competenza diventa un pulsante; senza JavaScript resta un titolo
+    const h = $(`#r-${id} h3`), b = document.createElement('button'); b.type = 'button'; b.className = 'prova'; b.textContent = h.textContent; b.setAttribute('aria-pressed', 'false');
+    for (const k of ['t', 'it']) if (k in h.dataset) { b.dataset[k] = h.dataset[k]; delete h.dataset[k]; } b.onclick = () => accendi(id); h.replaceChildren(b);
+  }
   const originali = new Map($$('[data-t]').map(e => [e, e.dataset.it ?? e.textContent]));
   const traduci = l => {
     lingua = l; radice.lang = l; for (const [e, t] of originali) e.textContent = l === 'en' ? X.en[e.dataset.t] ?? t : t;
     for (const v of voci) { smonta(v); v.bottone.textContent = ui().solleva; v.bottone.setAttribute('aria-label', `${ui().solleva}: ${X.modelli[l][v.nome][0]}`); }
-    $('#lingua').textContent = ui().altra; $('#lingua').lang = l === 'en' ? 'it' : 'en'; $('#pdf').href = ui().pdf;
+    $('#lingua').textContent = ui().altra; $('#lingua').lang = l === 'en' ? 'it' : 'en'; $('#pdf').href = ui().pdf; $('.competenze h2').dataset.invito = ui().invito;
     $('#esempi').replaceChildren(...X.esempi[l].flatMap(([n, t]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = () => { $('#testo').value = t; cerca(leggi(t)); }; return [b, ' ']; }));
     if (ultimo) scriviEsito(ultimo);
   };
   $('#lingua').onclick = async () => {
-    if (stato !== 'piano') return; const l = lingua === 'it' ? 'en' : 'it'; if (!resa || calmo) { traduci(l); return; }
+    if (stato !== 'piano') return; spegni(false); const l = lingua === 'it' ? 'en' : 'it'; if (!resa || calmo) { traduci(l); return; }
     stato = 'gira'; inPiedi(); const b = foglio.getBoundingClientRect(); cam.px = foglio.offsetWidth / 2; cam.py = innerHeight / 2 - b.top; cam.k = 0; da = { ...cam }; versoDove = () => ({ ...cam, s: 1 }); passaggio = 1;
     await anima(430, k => giro = 90 * k * k); traduci(l); await anima(560, k => giro = -90 * (1 - k) ** 2 * (1 - k * 0.2)); giro = 0; stato = 'piano';
   };
@@ -191,7 +195,10 @@
   const pulito = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const leggi = testo => { const t = pulito(testo), si = X.regole.filter(r => r[1].test(t)), no = X.assenti.filter(r => r[0].test(t)).map(r => [r[1], r[2] || r[1]]); if (/ingles|english/.test(t) && /\b(b2|c1|c2)\b|fluent/.test(t)) { const i = si.findIndex(r => r[0] === 'inglese'); si.splice(i, 1); no.push([X.ui.it.oltreB1, X.ui.en.oltreB1, true]); } return { si, no }; };
   const riga = id => document.getElementById('r-' + id);
-  const pulisci = () => { $$('.riga.trovata,.riga.su').forEach(e => { e.classList.remove('su', 'trovata'); e.style.removeProperty('--h'); e.style.removeProperty('--tinta'); }); $('#esito').replaceChildren(); ultimo = null; if (stato === 'piano') riposo(); };
+  const alza = (e, h, tinta) => { e.classList.add('su', 'trovata'); e.style.setProperty('--h', h.toFixed(1) + 'px'); if (tinta) e.style.setProperty('--tinta', tinta); else e.style.removeProperty('--tinta'); };
+  const righeDi = r => { const l = []; for (const q of r.si) for (const id of q[4].slice(0, 2)) if (!l.includes(id)) l.push(id); return l; };
+  const abbassaRighe = () => $$('.riga.trovata,.riga.su').forEach(e => { e.classList.remove('su', 'trovata'); e.style.removeProperty('--h'); e.style.removeProperty('--tinta'); });
+  const pulisci = () => { abbassaRighe(); $('#esito').replaceChildren(); ultimo = null; if (stato === 'piano') riposo(); };
   const crocetta = si => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 16 16'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = si ? '<path d="M2 9l4 4 8-10" fill="none" stroke="#0f5a49" stroke-width="2.6"/>' : '<path d="M3 8h10" stroke="#c23a22" stroke-width="2.6"/>'; return s; };
   const scriviEsito = r => {
     ultimo = r; const u = ui(), box = $('#esito'), n = lingua === 'en' ? 3 : 2, tot = r.si.length + r.no.length, p = document.createElement('p'), b = document.createElement('b'); p.append(b); b.textContent = !tot ? u.nulla : tot === 1 && r.si.length ? u.uno : u.esito(r.si.length, tot);
@@ -201,12 +208,11 @@
     if (r.si.length) { bot(u.stampa, () => print()); bot(u.link, async k => { const l = `${location.origin === 'null' ? 'file://' : location.origin}${location.pathname}?per=${r.si.map(q => q[0]).join()}${lingua !== diCasa ? `&lingua=${lingua}` : ''}`; try { await navigator.clipboard.writeText(l); k.textContent = u.copiato; } catch { prompt(u.link, l); } }); }
     if (tot) bot(u.azzera, () => { pulisci(); $('#testo').value = ''; }); box.replaceChildren(p, ul, az);
   };
-  const VOLO = 34, QUIETE = 9;
+  const VOLO = 34, QUIETE = 9, inRilievo = () => { scena.classList.add('tre'); scena.style.perspective = '1300px'; origine(); };
   const cerca = async r => {
-    if (stato === 'aperto' || stato === 'tutto') await chiudi(false); if (stato !== 'piano') return; pulisci(); const n = ++corsa; if (!r.si.length) { scriviEsito(r); return; }
-    const lavori = []; for (const q of r.si) for (const id of q[4].slice(0, 2)) if (!lavori.includes(id)) lavori.push(id);
-    const alza = (e, h, tinta) => { e.classList.add('su', 'trovata'); e.style.setProperty('--h', h.toFixed(1) + 'px'); if (tinta) e.style.setProperty('--tinta', tinta); else e.style.removeProperty('--tinta'); };
-    if (!resa || calmo) { scena.classList.add('tre'); scena.style.perspective = '1300px'; lavori.forEach(id => alza(riga(id), QUIETE)); origine(); scriviEsito(r); return; }
+    if (stato === 'aperto' || stato === 'tutto') await chiudi(false); if (stato !== 'piano') return; spegni(false); pulisci(); const n = ++corsa; if (!r.si.length) { scriviEsito(r); return; }
+    const lavori = righeDi(r);
+    if (!resa || calmo) { inRilievo(); lavori.forEach(id => alza(riga(id), QUIETE)); scriviEsito(r); return; }
     stato = 'cerca'; $('#cerca').disabled = true; $('#esito').textContent = ui().lavoro; slip.classList.remove('aperto'); inPiedi(); azzeraOrbita();
     const largo = innerWidth >= 1436, w = foglio.offsetWidth; let fuocoY = posto(riga(lavori[0])).y, mirino = fuocoY;
     inquadra(() => largo ? { k: 1, rx: 40, rz: -13, px: w / 2, py: foglio.offsetHeight / 2, ...adatta(w, foglio.offsetHeight, 40, 40, -13, [40, 14, 310, 14], 1.2) } : { k: 1, rx: 36, rz: -9, s: Math.min(1, W * 0.9 / w), px: w / 2, py: mirino, tx: 0, ty: 0 }, 900);
@@ -221,6 +227,29 @@
     await pausa(500); const via = agenti.map((g, i) => vola(g, w + 420, -(cam.py - 150 + i * 90), 260, 800)); scriviEsito(r); if (innerWidth < 1436) slip.classList.add('aperto');
     anima(900, k => lavori.forEach(id => riga(id).style.setProperty('--h', misto(VOLO, QUIETE, dolce(k)).toFixed(1) + 'px'))); await Promise.all([...via, inquadra(piatto, 1000)]);
     agenti.forEach(({ a, e }) => { foglio3.remove(a); e.remove(); }); squadra = null; $('#cerca').disabled = false; stato = 'piano';
+  };
+
+  /* ---------- competenze: un tocco alza le righe che le dimostrano ---------- */
+  let prova = null, corsaProva = 0;
+  const pulsante = id => riga(id).querySelector('.prova'), testoDi = e => e?.textContent.trim() || '';
+  const inVista = e => { const r = e.getBoundingClientRect(); return r.top > 16 && r.bottom < (barra.hidden ? innerHeight : barra.getBoundingClientRect().top) - 16; };
+  const racconta = e => { const v = e.closest('.voce'), titolo = testoDi((v || e).querySelector('h3')), dove = v ? [v.querySelector('.dove'), v.querySelector('.quando')] : [e.querySelector('p')]; return e.matches('li') ? [testoDi(e), [titolo, ...dove.map(testoDi)]] : [titolo, dove.map(testoDi)]; };
+  const mostraProva = i => {
+    const n = prova.righe.length, e = riga(prova.righe[prova.i = (i + n) % n]), [t, d] = racconta(e); $('#b-testo').textContent = t; $('#b-stato').textContent = [ui().prova(prova.i + 1, n), ...d.filter(Boolean)].join(', ');
+    prova.righe.forEach((id, j) => { if (j === prova.i) riga(id).style.removeProperty('--tinta'); else riga(id).style.setProperty('--tinta', '#fff4c4'); });
+    if (!inVista(e)) e.scrollIntoView({ block: 'center', behavior: calmo ? 'auto' : 'smooth' });
+  };
+  const accendi = async id => {
+    if (stato === 'aperto' || stato === 'tutto') await chiudi(false); if (stato !== 'piano') return; if (prova?.id === id) { spegni(); return; }
+    if (prova) pulsante(prova.id).setAttribute('aria-pressed', 'false'); abbassaRighe(); slip.classList.remove('aperto'); const righe = X.prove[id], n = ++corsaProva; prova = { id, righe, i: 0 }; pulsante(id).setAttribute('aria-pressed', 'true');
+    $('#b-titolo').textContent = testoDi(pulsante(id)); $('#b-extra').replaceChildren(); segna = () => {}; barra.classList.remove('larga'); $('#b-prima').hidden = $('#b-dopo').hidden = righe.length < 2; barra.hidden = false;
+    inRilievo(); alza(riga(id), 0.1, '#cfe6dd'); righe.forEach(q => alza(riga(q), 0.1)); mostraProva(0);
+    anima(620, k => { if (n === corsaProva) [id, ...righe].forEach((q, j) => { const x = stringi(k * 1.7 - j / righe.length * 0.7); riga(q).style.setProperty('--h', (QUIETE * dolce(x) + 20 * Math.sin(x * Math.PI)).toFixed(1) + 'px'); }); });
+  };
+  const spegni = (torna = true) => {
+    if (!prova) return; const b = pulsante(prova.id); prova = null; corsaProva++; b.setAttribute('aria-pressed', 'false'); barra.hidden = true; abbassaRighe();
+    if (torna && ultimo?.si.length) { inRilievo(); righeDi(ultimo).forEach(id => alza(riga(id), QUIETE)); } else if (stato === 'piano') riposo(); // tornano le righe dell'annuncio, se c'era
+    if (torna) { b.focus({ preventScroll: true }); if (!inVista(b)) b.scrollIntoView({ block: 'center', behavior: calmo ? 'auto' : 'smooth' }); }
   };
   slip.onsubmit = e => { e.preventDefault(); cerca(leggi($('#testo').value)); };
   $('#apri-annuncio').onclick = () => { slip.classList.toggle('aperto'); if (slip.classList.contains('aperto')) $('#testo').focus({ preventScroll: true }); };
