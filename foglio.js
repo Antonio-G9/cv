@@ -75,7 +75,7 @@
     const w = radice.clientWidth, h = innerHeight;
     if (w !== W || h !== H) { W = w; H = h; resa.setSize(W, H, false); tavolo.setSize(W, H, false); $('#carta').style.width = $('#tavolo').style.width = W + 'px'; }
     const P = Math.max(1150, H * 1.6), b = scena.getBoundingClientRect(), ox = b.left + foglio.offsetLeft - W / 2, oy = b.top + foglio.offsetTop - H / 2;
-    if (stato === 'tutto' && !calmo && !trascina) { if (W >= 900) orbita.rz += passaggio === 1 ? dt * 2.2 : 0; else if (!orbita.mia && livelloTutto > 0.45) orbita.y = Math.min(sorvolo(), orbita.y + dt * sorvolo() / (intro ? 2.6 : 7)); }
+    if (stato === 'tutto' && !calmo && !trascina) { if (W >= 900) orbita.rz += passaggio === 1 ? dt * 2.2 : 0; else if (!orbita.mia && livelloTutto > 0.45) orbita.y = Math.min(sorvolo(), orbita.y + dt * sorvolo() / (intro ? 2.1 : 5)); }
     const mira = versoDove(); for (const k in mira) cam[k] = misto(da[k], mira[k], passaggio);
     if (!cam.k && !giro) { cam.px = cam.px; }
     cam.ox = misto(ox + cam.px, cam.tx, cam.k); cam.oy = misto(oy + cam.py, cam.ty, cam.k);
@@ -103,7 +103,7 @@
   const voci = resa ? $$('[data-modello]').map(el => ({ el, nome: el.dataset.modello, o: 0, a: 0 })) : []; let aperta = null;
   const ALTO = 236; // profondità normale di una scena, su 512 di larghezza
   const salita = (k, i, n) => { const x = stringi(k * 1.6 - i / n * 0.6); return x <= 0 ? 0 : 1 + 2.1 * (x - 1) ** 3 + 1.1 * (x - 1) ** 2; };
-  const monta = v => { if (v.modello) return; seme = 11 + v.nome.length; v.modello = M.crea[v.nome](); v.modello.g.visible = false; foglio3.add(v.modello.g); v.modello.pezzi = v.modello.g.children.length; v.modello.g.children.forEach((c, i) => { c.userData.ordine = i; }); if (v.vano && v.modello.etichette) v.vano.replaceChildren(...v.modello.etichette.map(e => { const s = document.createElement('span'); s.textContent = e.t; s.style.transform = `translate(-50%,-50%)`; s.dataset.x = e.x; s.dataset.y = e.y; s.dataset.fine = e.fine ? 1 : ''; return s; })); };
+  const monta = v => { if (v.modello) return; seme = 11 + v.nome.length; v.modello = M.crea[v.nome](); v.modello.g.visible = false; foglio3.add(v.modello.g); v.modello.pezzi = v.modello.g.children.length; v.modello.g.children.forEach((c, i) => { c.userData.ordine = i; }); if (v.vano && v.modello.etichette) v.vano.replaceChildren(...v.modello.etichette.map(e => { const s = document.createElement('span'); s.textContent = e.t; s.style.transform = `translate(-50%,-50%)`; s.dataset.x = e.x; s.dataset.y = e.y; s.dataset.fine = e.fine ? 1 : ''; s.vede = e.vede; return s; })); };
   const smonta = v => { if (v.modello) { foglio3.remove(v.modello.g); v.modello = null; v.vano?.replaceChildren(); } };
   const aggiorna = (v, dt) => {
     const k = Math.max(v.o, v.a);
@@ -112,25 +112,26 @@
     if (v.o > 0) g.position.set(r.x + r.w / 2, -(r.y + r.h / 2), 0.4); else g.position.set(r.x + r.w - 262 * e, -(r.y + r.h / 2 + 4) + ((v.modello.fondo || ALTO) - ALTO) / 2 * e, 0.4);
     g.scale.setScalar(e); const n = v.modello.pezzi;
     if (v.modello.alza) v.modello.alza(k); else for (const c of g.children) c.scale.z = Math.max(0.002, salita(k, c.userData.ordine ?? 0, n));
-    if (v.o > 0) for (const s of v.vano.children) { s.style.opacity = stringi(v.o * 3 - 2); s.style.transform = `translate(${s.dataset.fine ? '-100%' : '-50%'},-50%) translate(${s.dataset.x * e}px,${-s.dataset.y * e}px)`; }
-    if (!calmo || tempo < finoA) v.modello.vivi(Math.min(dt, 0.1), tempo);
+    if (v.o > 0) for (const s of v.vano.children) { s.style.opacity = s.vede && !s.vede() ? 0 : stringi(v.o * 3 - 2); s.style.transform = `translate(${s.dataset.fine ? '-100%' : '-50%'},-50%) translate(${s.dataset.x * e}px,${-s.dataset.y * e}px)`; }
+    if (!calmo || tempo < finoA) for (let r = dt * SVELTO; r > 0; r -= 0.07) v.modello.vivi(Math.min(r, 0.07), tempo); // a piccoli passi: su un dispositivo lento la storia dura lo stesso
   };
   let finoA = 0;
+  const SVELTO = 1.4; // quanto corrono le scene rispetto ai loro secondi
 
   const apri = async v => {
     if (stato === 'cerca' || stato === 'gira' || aperta === v) return; monta(v); v.modello.inizia?.(calmo); inPiedi(); azzeraOrbita(); fretta = 0; finoA = tempo + 12;
     const vecchia = aperta, eraTutto = stato === 'tutto'; aperta = v; stato = 'aperto'; mostraBarra(v.nome, v); radice.classList.add('scenico'); v.bottone.setAttribute('aria-expanded', 'true');
-    if (vecchia) chiudiVoce(vecchia, 650); if (eraTutto) abbassa(500);
+    if (vecchia) chiudiVoce(vecchia, 450); if (eraTutto) abbassa(400);
     const da0 = v.o; v.vano.style.height = '0px';
-    anima(vecchia ? 1000 : 1150, k => { if (aperta !== v) return; v.vano.style.height = Math.max(misto(0, altoVano(v), dolce(stringi(k * 1.7))), da0 * altoVano(v)) + 'px'; v.o = Math.max(da0, 0.001, stringi(k * 1.4 - 0.4)); });
-    await inquadra(miraVoce(v), vecchia ? 1000 : 1050);
+    anima(vecchia ? 650 : 750, k => { if (aperta !== v) return; v.vano.style.height = Math.max(misto(0, altoVano(v), dolce(stringi(k * 1.7))), da0 * altoVano(v)) + 'px'; v.o = Math.max(da0, 0.001, stringi(k * 1.4 - 0.4)); });
+    await inquadra(miraVoce(v), vecchia ? 650 : 700);
   };
   const altoVano = v => (v.modello?.fondo || ALTO) * v.vano.offsetWidth / 512 + 14;
   const chiudiVoce = (v, ms) => { const a = v.o, h = v.vano.offsetHeight; v.bottone.setAttribute('aria-expanded', 'false'); return anima(ms, k => { if (aperta === v) return; v.o = a * (1 - dolce(stringi(k * 1.5))); v.vano.style.height = h * (1 - dolce(k)) + 'px'; if (k === 1) { v.o = 0; v.modello?.riposa?.(); v.vano.style.height = ''; for (const s of v.vano.children) s.style.opacity = 0; } }); };
   const chiudi = async (fuoco = true) => {
     if (stato !== 'aperto' && stato !== 'tutto') return; const v = aperta; aperta = null; barra.hidden = true; stato = 'torna'; radice.classList.remove('scenico');
-    if (v) chiudiVoce(v, 850); else abbassa(900);
-    await inquadra(piatto, 950); if (stato === 'torna') stato = 'piano'; if (v && fuoco) v.bottone.focus({ preventScroll: true });
+    if (v) chiudiVoce(v, 600); else abbassa(700);
+    await inquadra(piatto, 700); if (stato === 'torna') stato = 'piano'; if (v && fuoco) v.bottone.focus({ preventScroll: true });
   };
 
   /* ---------- tutto in piedi: modelli, gradini, nome e colonna destra ---------- */
@@ -139,7 +140,7 @@
   const nomeAlto = k => { if (k <= 0) { nome.style.transform = ''; nome.querySelectorAll('.lettera').forEach(e => e.remove()); return; } if (!nome.querySelector('.lettera')) for (let i = 1; i <= 26; i++) { const s = document.createElement('span'); s.className = 'lettera'; s.setAttribute('aria-hidden', 'true'); s.textContent = nome.firstChild.textContent; nome.append(s); } const h = 34 * k; nome.style.transformStyle = 'preserve-3d'; nome.style.transform = `translateZ(${h}px)`; nome.querySelectorAll('.lettera').forEach((s, i) => s.style.transform = `translateZ(${-(i + 1) * h / 26}px)`); };
   const applicaTutto = k => { livelloTutto = k; voci.forEach((v, i) => { v.a = stringi(k * 1.7 - i / voci.length * 0.7); }); nomeAlto(dolce(stringi(k * 1.4))); strisce.forEach((e, i) => { const s = stringi(k * 1.8 - i / strisce.length * 0.8), h = dolce(s) * 9; if (e.classList.contains('trovata')) return; e.classList.toggle('su', h > 0.5); e.style.setProperty('--h', h.toFixed(1) + 'px'); }); };
   const abbassa = ms => { const a = livelloTutto; return anima(ms, k => applicaTutto(a * (1 - dolce(k)))); };
-  const sollevaTutto = async (ms = 1500) => { if (stato !== 'piano') return; voci.forEach(monta); inPiedi(); azzeraOrbita(); fretta = 0; finoA = tempo + 12; stato = 'tutto'; radice.classList.add('scenico'); anima(ms, k => { if (stato === 'tutto') applicaTutto(k); }); await inquadra(miraTutto, ms); };
+  const sollevaTutto = async (ms = 1100) => { if (stato !== 'piano') return; voci.forEach(monta); inPiedi(); azzeraOrbita(); fretta = 0; finoA = tempo + 12; stato = 'tutto'; radice.classList.add('scenico'); anima(ms, k => { if (stato === 'tutto') applicaTutto(k); }); await inquadra(miraTutto, ms); };
   const azzeraOrbita = () => { orbita = { rz: 0, rx: 0, y: 0 }; };
 
   /* ---------- barra ---------- */
@@ -156,7 +157,7 @@
     barra.classList.toggle('larga', ex.children.length > 3);
   };
   const scriviIn = (e, s) => { if (s && e.textContent !== s) e.textContent = s; };
-  setInterval(() => { const m = aperta?.modello; if (!m) return; scriviIn($('#b-stato'), m.stato?.()); scriviIn($('#b-testo'), m.racconto?.()); segna(); }, 250);
+  setInterval(() => { const m = aperta?.modello; if (!m) return; scriviIn($('#b-stato'), m.stato?.()); scriviIn($('#b-testo'), m.racconto?.()); segna(); }, 120);
   const scorri = d => { const i = voci.indexOf(aperta); if (i >= 0) apri(voci[(i + d + voci.length) % voci.length]); };
   $('#b-prima').onclick = () => scorri(-1); $('#b-dopo').onclick = () => scorri(1); $('#b-chiudi').onclick = () => chiudi();
   addEventListener('keydown', e => { if (e.target.closest?.('textarea,input')) return; if (e.key === 'Escape') { chiudi(); slip.classList.remove('aperto'); } else if (aperta && e.key === 'ArrowRight') scorri(1); else if (aperta && e.key === 'ArrowLeft') scorri(-1); });
@@ -228,7 +229,7 @@
   /* ---------- apertura: un CV normale, poi tutto si alza e torna piatto ---------- */
   let intro = false;
   const finisciIntro = () => { if (!intro) return; intro = false; stato = 'tutto'; fretta = 2.2; chiudi(false).then(() => fretta = 0); };
-  const apertura = async () => { intro = true; await sollevaTutto(1700); if (intro) await pausa(innerWidth < 900 ? 2300 : 1500); if (intro) { finisciIntro(); fretta = 0; } };
+  const apertura = async () => { intro = true; await sollevaTutto(1300); if (intro) await pausa(innerWidth < 900 ? 1900 : 1100); if (intro) { finisciIntro(); fretta = 0; } };
 
   for (const v of voci) { const b = document.createElement('button'); b.type = 'button'; b.className = 'solleva'; b.setAttribute('aria-expanded', 'false'); v.bottone = b; v.el.querySelector('.capo').append(b); v.vano = document.createElement('div'); v.vano.className = 'vano'; v.el.append(v.vano); b.onclick = () => apri(v); }
   $('#tutto').hidden = !resa; $('#apri-annuncio').hidden = false; slip.hidden = false; traduci(richiesta.get('lingua') === 'en' ? 'en' : 'it');
