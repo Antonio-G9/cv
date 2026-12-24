@@ -5,7 +5,7 @@ Un CV normale su un foglio A4, che si comporta come un libro pop-up. All'apertur
 - **sollevare** una singola esperienza o un progetto e giocarci;
 - seguire la **storia di un report**: dal processo ai dati, al modello, alla pagina, fino alla decisione che cambia il processo;
 - vedere, per produzione, logistica e Nexus, la situazione di **prima**, l'**intervento**, il **dopo** e il **guadagno**, in circa sei secondi;
-- scegliere una **richiesta** (un report, una mappa 3D, un robot su LLM locale, la lavagna degli agenti, i terremoti, questo CV) e vederla costruire con lo stesso metodo: obiettivo, vincoli, prove, revisione, misura;
+- scegliere una **richiesta** (un report, una mappa 3D, un agente che muove il cursore, la lavagna degli agenti, i terremoti, questo CV) e vederla costruire con lo stesso metodo: obiettivo, vincoli, prove, revisione, misura;
 - seguire un lavoro di **Agent Mesh** dall'obiettivo al risultato: tre agenti costruiscono le parti di un mulino in copie isolate, le prove ne rimandano indietro una, un quarto agente le rivede e il mulino gira solo quando tutto è unito;
 - **incollare un annuncio**: tre aeroplanini cercano le prove e le righe giuste si staccano dal foglio, con l'elenco di ciò che manca;
 - **stampare** la versione evidenziata o copiarne il link;
