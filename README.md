@@ -25,12 +25,20 @@ Non c'è niente da compilare: basta aprire `index.html` in un browser.
 | `foglio.js` | Il foglio che si inclina, si alza e si gira |
 | `modelli.js` | Le otto scene di carta |
 | `stile.css` | L'aspetto, stampa compresa |
+| `en/index.html` | La stessa pagina già in inglese, per i motori di ricerca. È generata: non si modifica a mano |
+| `portali/` | Il CV semplice, a una colonna, in Word e PDF, da caricare sui portali di selezione. È generato |
 
-Dopo una modifica i PDF si rigenerano dalla pagina stessa, con Playwright installato:
+Dopo una modifica al testo si rigenera tutto dalla pagina stessa, così le versioni non si contraddicono:
 
 ```bash
+node stampa/crea-inglese.js
 node stampa/crea-pdf.js
+node stampa/crea-portali.js
 ```
+
+Il primo non ha bisogno di niente, il secondo di Playwright, il terzo di Playwright e del pacchetto `docx`.
+
+I PDF sono fatti per essere letti anche da un software di selezione: in stampa nessuna riga ha una `position` diversa da `static`, altrimenti finirebbe in fondo al testo, staccata dalla sua azienda.
 
 Un link può arrivare già su misura: `?per=power-bi,sql,logistica` mette in rilievo quelle righe, `&lingua=en` apre in inglese. Le chiavi sono le prime parole di ogni regola in `testi.js`.
 

@@ -6,7 +6,8 @@
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, richiesta = new URLSearchParams(location.search);
   const stringi = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), misto = (a, b, k) => a + (b - a) * k, RAD = Math.PI / 180;
   const dolce = x => x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
-  let lingua = 'it', seme = 7; const ui = () => X.ui[lingua];
+  const diCasa = radice.lang === 'en' ? 'en' : 'it'; let lingua = diCasa, seme = 7; // la pagina in en/ nasce già in inglese
+  const ui = () => X.ui[lingua];
   const caso = () => { seme = seme + 0x6D2B79F5 | 0; let t = Math.imul(seme ^ seme >>> 15, 1 | seme); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   /* ---------- renderer ---------- */
@@ -171,7 +172,7 @@
   addEventListener('wheel', e => { if (intro) { finisciIntro(); return; } if (stato !== 'aperto' && stato !== 'tutto') return; ruota += Math.abs(e.deltaY); if (ruota > 160) { ruota = 0; chiudi(false); } }, { passive: true });
 
   /* ---------- lingua: il foglio si gira ---------- */
-  const originali = new Map($$('[data-t]').map(e => [e, e.textContent]));
+  const originali = new Map($$('[data-t]').map(e => [e, e.dataset.it ?? e.textContent]));
   const traduci = l => {
     lingua = l; radice.lang = l; for (const [e, t] of originali) e.textContent = l === 'en' ? X.en[e.dataset.t] ?? t : t;
     for (const v of voci) { smonta(v); v.bottone.textContent = ui().solleva; v.bottone.setAttribute('aria-label', `${ui().solleva}: ${X.modelli[l][v.nome][0]}`); }
@@ -197,7 +198,7 @@
     const ul = document.createElement('ul'); r.si.forEach(q => { const li = document.createElement('li'), k = document.createElement('button'); k.type = 'button'; k.textContent = q[n]; k.onclick = () => { slip.classList.remove('aperto'); riga(q[4][0]).scrollIntoView({ block: 'center', behavior: calmo ? 'auto' : 'smooth' }); }; li.append(crocetta(true), k); ul.append(li); });
     r.no.forEach(q => { const li = document.createElement('li'); li.append(crocetta(false), q[2] ? q[n - 2] : `${q[n - 2]}, ${u.manca}`); ul.append(li); });
     const az = document.createElement('div'); az.className = 'azioni'; const bot = (t, f) => { const k = document.createElement('button'); k.type = 'button'; k.textContent = t; k.onclick = () => f(k); az.append(k); };
-    if (r.si.length) { bot(u.stampa, () => print()); bot(u.link, async k => { const l = `${location.origin === 'null' ? 'file://' : location.origin}${location.pathname}?per=${r.si.map(q => q[0]).join()}${lingua === 'en' ? '&lingua=en' : ''}`; try { await navigator.clipboard.writeText(l); k.textContent = u.copiato; } catch { prompt(u.link, l); } }); }
+    if (r.si.length) { bot(u.stampa, () => print()); bot(u.link, async k => { const l = `${location.origin === 'null' ? 'file://' : location.origin}${location.pathname}?per=${r.si.map(q => q[0]).join()}${lingua !== diCasa ? `&lingua=${lingua}` : ''}`; try { await navigator.clipboard.writeText(l); k.textContent = u.copiato; } catch { prompt(u.link, l); } }); }
     if (tot) bot(u.azzera, () => { pulisci(); $('#testo').value = ''; }); box.replaceChildren(p, ul, az);
   };
   const VOLO = 34, QUIETE = 9;
@@ -232,7 +233,7 @@
   const apertura = async () => { intro = true; await sollevaTutto(1100); if (intro) await pausa(innerWidth < 900 ? 1600 : 900); if (intro) { finisciIntro(); fretta = 0; } };
 
   for (const v of voci) { const b = document.createElement('button'); b.type = 'button'; b.className = 'solleva'; b.setAttribute('aria-expanded', 'false'); v.bottone = b; v.el.querySelector('.capo').append(b); v.vano = document.createElement('div'); v.vano.className = 'vano'; v.el.append(v.vano); b.onclick = () => apri(v); }
-  $('#tutto').hidden = !resa; $('#apri-annuncio').hidden = false; slip.hidden = false; traduci(richiesta.get('lingua') === 'en' ? 'en' : 'it');
+  $('#tutto').hidden = !resa; $('#apri-annuncio').hidden = false; slip.hidden = false; traduci(['it', 'en'].includes(richiesta.get('lingua')) ? richiesta.get('lingua') : diCasa);
   window.cv = { apri: n => apri(voci.find(v => v.nome === n)), chiudi, sollevaTutto, cerca: t => cerca(leggi(t)), stato: () => ({ stato, moti: moti.size, cam: { ...cam } }), voci,
     /* Prova: fa correre una scena per s secondi e controlla che niente sparisca nel nulla. */
     collaudo(n, s) { const v = voci.find(v => v.nome === n); monta(v); let rotti = 0; for (let i = 0; i < s * 30; i++) { v.modello.vivi(1 / 30, i / 30); if (i % 30 === 0) v.modello.g.traverse(o => { if (![...o.position, o.rotation.x, o.rotation.z, ...o.scale].every(Number.isFinite) || Math.abs(o.position.x) > 900) rotti++; }); } return { rotti, stato: v.modello.stato?.(), oggetti: v.modello.g.children.length }; } };
