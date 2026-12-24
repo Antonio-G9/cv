@@ -115,10 +115,10 @@ window.MODELLI = (T, strumenti) => {
   const logistica = () => {
     const en = inglese(), g = new T.Group(), scatole = [], CAMP = 7, PASSO = 44, X0 = -240, ALT = 28, AIO = -18, DOCK = 72, tinteC = [C.blu, C.giallo, C.verde];
     const TX = en ? {
-      dice: ['Before: one order, one trip. The red lines are the way the forklift drives.', 'My step: a tool built in Excel groups the orders by client.', 'After: one round collects three boxes for the same client.', 'The gain: less driving for every box, a full truck sooner.'],
+      dice: ['Before: one trip for every box.', 'My step: an Excel tool groups orders by client.', 'After: one round, three boxes for one client.', 'The gain: less driving for every box, a full truck sooner.'],
       st: [n => `Trips so far: ${n}, one box each.`, () => 'Three clients, two rounds each.', (n, c) => `Client ${c}. Boxes delivered: ${n}.`, () => 'Simulated example, not company data.'], tool: 'Work plan', cliente: 'Client', scat: 'boxes', giri: 'rounds', titolo: 'Less driving, same load', metri: 'Metres driven per box', viaggi: 'Trips to fill a truck',
     } : {
-      dice: ['Prima: un ordine, un viaggio. Le righe rosse sono la strada del muletto.', 'Il mio intervento: un gestionale in Excel raggruppa gli ordini per cliente.', 'Dopo: un giro solo raccoglie tre scatole dello stesso cliente.', 'Il guadagno: meno strada per ogni scatola, camion pieno prima.'],
+      dice: ['Prima: un viaggio per ogni scatola.', 'Il mio intervento: un gestionale Excel raggruppa per cliente.', 'Dopo: un giro, tre scatole dello stesso cliente.', 'Il guadagno: meno strada per ogni scatola, camion pieno prima.'],
       st: [n => `Viaggi fatti: ${n}, una scatola per volta.`, () => 'Tre clienti, due giri per ognuno.', (n, c) => `Cliente ${c}. Scatole consegnate: ${n}.`, () => 'Esempio simulato, non dati aziendali.'], tool: 'Piano di lavoro', cliente: 'Cliente', scat: 'scatole', giri: 'giri', titolo: 'Meno strada, stesso carico', metri: 'Metri percorsi per scatola', viaggi: 'Viaggi per riempire un camion',
     };
     const R = regia([V(-14, 150, 64, 50), V(20, 220, 100, 54, -16), V(-14, 150, 64, 50, -14), V(16, 250, 172, 60, -12)], [3.3, 3, 4.6], 2);
@@ -183,10 +183,10 @@ window.MODELLI = (T, strumenti) => {
   const produzione = () => {
     const en = inglese(), g = new T.Group(), Y = -88, ALTO = 22, N = 8, pezzi = [];
     const TX = en ? {
-      dice: ['Before: orders scattered across sheets and messages. Something is missing and the line stops.', 'My step: I collect orders, clients and suppliers in one interface built in Excel.', 'After: rush orders go first and the line does not wait.', 'The gain: fewer idle minutes, more boxes finished.'],
+      dice: ['Before: scattered orders, and the line stops.', 'My step: one Excel interface with every order.', 'After: rush orders go first and the line does not wait.', 'The gain: fewer idle minutes, more boxes finished.'],
       ferma: 'The line is waiting for information.', moto: 'The line is running.', ordine: 'Orders in one place, by date and priority.', fatti: n => `Boxes finished: ${n}.`, sim: 'Simulated example, not company data.', urgente: 'Add a rush order', ordini: 'Orders', titolo: 'Fewer stops, more boxes finished', a: 'Idle minutes per hour', b: 'Boxes finished per hour',
     } : {
-      dice: ["Prima: ordini sparsi fra fogli e messaggi. Manca un'informazione e la linea si ferma.", "Il mio intervento: raccolgo ordini, clienti e fornitori in un'interfaccia su Excel.", 'Dopo: le urgenze passano davanti e la linea non aspetta.', 'Il guadagno: meno minuti fermi, più scatole finite.'],
+      dice: ['Prima: ordini sparsi, e la linea si ferma.', "Il mio intervento: un'interfaccia Excel con tutti gli ordini.", 'Dopo: le urgenze passano davanti e la linea non aspetta.', 'Il guadagno: meno minuti fermi, più scatole finite.'],
       ferma: "La linea aspetta un'informazione.", moto: 'La linea è in moto.', ordine: 'Ordini in un posto solo, per data e priorità.', fatti: n => `Scatole finite: ${n}.`, sim: 'Esempio simulato, non dati aziendali.', urgente: 'Metti un ordine urgente', ordini: 'Ordini', titolo: 'Meno fermate, più scatole finite', a: "Minuti fermi in un'ora", b: "Scatole finite in un'ora",
     };
     const R = regia([V(-30, 170, 70, 50), V(6, 200, 110, 58, -16), V(-20, 200, 110, 54, -16), V(12, 250, 172, 60, -12)], [3.3, 3.1, 4], 2);
@@ -237,12 +237,12 @@ window.MODELLI = (T, strumenti) => {
     const fasi = en ? ['Order', 'Picking', 'Loading', 'Delivery'] : ['Ordine', 'Prelievo', 'Carico', 'Consegna'];
     const TX = en ? {
       cap: ['Process', 'Data', 'Model', 'Report', 'Decision'], fatti: 'Movements', dim: ['Calendar', 'Clients', 'Products', 'Phases'], dax: 'Avg minutes = AVERAGE ( Movements[Minutes] )',
-      dice: ['I start from the process: loading has a queue.', 'Every step becomes a row of data.', 'The rows become a data model.', 'I build the report: the question, the measure, the charts that answer it.', 'The report says where to look: loading. Open the second bay and watch what changes.', 'Decision taken: with the second bay the queue clears, and the report measures it.'],
+      dice: ['I start from the process: loading has a queue.', 'Every step becomes a row of data.', 'The rows become a data model.', 'I build the report: the question, the measure, the charts that answer it.', 'The report says where to act: loading.', 'Decision taken: with the second bay the queue clears, and the report measures it.'],
       domanda: 'Where do we lose time?', trovato: p => `${p}% of the time goes into loading`, dopo: (a, b) => `With two bays: from ${a} to ${b} minutes`, totale: 'From order to delivery', coda: 'Waiting in a queue', perFase: 'Minutes per phase', nelTempo: 'Total over time', baia: '2nd bay', prima: 'was', sim: 'Simulated process', apri: 'Open the second bay', chiudi: 'Close the second bay',
       st: [n => `Boxes queuing at loading: ${n}.`, (a, b) => `Rows collected: ${a}. Discarded: ${b}.`, () => 'One fact table, four dimensions.', (a, b) => `Total: ${a} minutes, ${b} of them queuing.`], una: (f, a, b) => `${f}: ${a} minutes on average, ${b} of them queuing.`,
     } : {
       cap: ['Processo', 'Dati', 'Modello', 'Report', 'Decisione'], fatti: 'Movimenti', dim: ['Calendario', 'Clienti', 'Prodotti', 'Fasi'], dax: 'Minuti medi = AVERAGE ( Movimenti[Minuti] )',
-      dice: ['Parto dal processo: al carico c\'è una coda.', 'Ogni passaggio diventa una riga di dati.', 'Le righe diventano un modello di dati.', 'Costruisco il report: la domanda, la misura, i grafici che rispondono.', 'Il report dice dove guardare: il carico. Apri la seconda baia e guarda cosa cambia.', 'Decisione presa: con la seconda baia la coda si scioglie, e il report lo misura.'],
+      dice: ['Parto dal processo: al carico c\'è una coda.', 'Ogni passaggio diventa una riga di dati.', 'Le righe diventano un modello di dati.', 'Costruisco il report: la domanda, la misura, i grafici che rispondono.', 'Il report dice dove intervenire: al carico.', 'Decisione presa: con la seconda baia la coda si scioglie, e il report lo misura.'],
       domanda: 'Dove si perde tempo?', trovato: p => `Il ${p}% del tempo se ne va al carico`, dopo: (a, b) => `Con due baie: da ${a} a ${b} minuti`, totale: "Dall'ordine alla consegna", coda: 'In attesa, in coda', perFase: 'Minuti per fase', nelTempo: 'Totale nel tempo', baia: '2ª baia', prima: 'prima', sim: 'Processo simulato', apri: 'Apri la seconda baia', chiudi: 'Chiudi la seconda baia',
       st: [n => `Scatole in coda al carico: ${n}.`, (a, b) => `Righe raccolte: ${a}. Scartate: ${b}.`, () => 'Una tabella dei fatti, quattro dimensioni.', (a, b) => `Totale: ${a} minuti, ${b} in coda.`], una: (f, a, b) => `${f}: ${a} minuti in media, ${b} in coda.`,
     };
@@ -302,7 +302,7 @@ window.MODELLI = (T, strumenti) => {
     const ordine = box(34, 1.6, 22, C.giallo, 0, 0, 0); ordine.visible = false; g.add(insieme(ordine)); let viaggio = 9;
 
     /* --- il racconto --- */
-    let cap = 4, tc = 99, auto = false, fuoco = -1; const alti = [1, 1], DURATE = [2.6, 2.4, 2, 5.6], sg = { x: 0, y: 0, w: 480, h: 290, alto: 180, rx: 55, rz: -19 };
+    let cap = 4, tc = 99, auto = false, fuoco = -1; const alti = [1, 1], DURATE = [2.6, 2.5, 2.3, 5.6], sg = { x: 0, y: 0, w: 480, h: 290, alto: 180, rx: 55, rz: -19 };
     const VISTE = [{ x: 0, y: YP, w: 480, h: 96, alto: 60, rx: 50, rz: -20 }, { x: 0, y: -44, w: 440, h: 180, alto: 40, rx: 42, rz: -14 }, { x: 0, y: YD + 2, w: 420, h: 96, alto: 20, rx: 36, rz: -9 }, { x: 0, y: YB - 30, w: 462, h: 80, alto: 188, rx: 66, rz: -10 }, { x: 0, y: -2, w: 484, h: 290, alto: 182, rx: 56, rz: -19 }];
     const vai = n => { cap = n; tc = 0; if (n < 4) fuoco = -1; };
     const baia = si => { if ((baie === 2) === si) return; if (si) { prima = totale(); colonne.forEach((c, i) => c.prima = minuti(i)); deciso = ora; viaggio = 0; } else deciso = -1; baie = si ? 2 : 1; };
@@ -379,7 +379,7 @@ window.MODELLI = (T, strumenti) => {
       extra: s => s.bottoni(nomi.map((n, i) => [n, () => { qui = i; da = false; }, () => qui === i])),
       tocca(o) { if (o.userData.tocco === 'passo') { qui = o.userData.i; da = false; } },
       vivi(dt, t) {
-        if (da && (attesa += dt) > 3.1) { attesa = 0; qui = (qui + 1) % 5; }
+        if (da && (attesa += dt) > 3.6) { attesa = 0; qui = (qui + 1) % 5; }
         const p = io.position, x = X(qui), cammina = Math.abs(x - p.x) > 1; p.x = verso(p.x, x, dt * 170); p.z = segui(p.z, ALT(stringi(Math.round(p.x / PASSO) + 2, 0, 4)), dt, 14) + (cammina ? Math.abs(Math.sin(t * 11)) * 1.6 : 0);
         aerei.forEach((a, i) => { const si = i < QUANTI[qui], q = a.position, x0 = q.x, y0 = q.y, z0 = q.z, w = t * (1.5 + i * 0.12) + i * 2.1; a.scale.setScalar(Math.max(0.01, segui(a.scale.x, si ? 0.92 : 0.01, dt, 5))); q.set(segui(q.x, X(qui) + Math.cos(w) * 30, dt, 5), segui(q.y, 18 + Math.sin(w) * 26, dt, 5), segui(q.z, ALT(qui) + 66 + Math.sin(w * 1.7) * 5, dt, 5)); punta(a, q.x - x0, q.y - y0, q.z - z0, dt); });
       } };
@@ -391,13 +391,13 @@ window.MODELLI = (T, strumenti) => {
     const en = inglese(), g = new T.Group(), colori = [C.blu, C.rosso, C.verde], corsie = [-86, -6, 74], IX = -44, PX = 36, RX = 88, MX = 184, MY = -46, TX0 = -214, TY0 = -6;
     const TX = en ? {
       cap: ['Before', 'Plan', 'Copies', 'Checks', 'Merge', 'The gain'], parti: ['Base', 'Tower', 'Blades'], luoghi: ['Agent Mesh', 'Copies', 'Tests', 'Review', 'Project'],
-      dice: ["Before: two agents on the same job. Each one undoes the other's work.", 'I give one goal. Agent Mesh splits it and decides how many agents it takes.', 'Each agent builds its own part in an isolated copy.', 'Every part must pass the tests. Then a different agent reviews it.', 'Approved parts are merged, one at a time. The windmill turns.', 'The gain: same result, 92% lower cost, half the time.'],
-      st: [n => `Parts thrown away: ${n}.`, () => 'Independent parts, so a team. For tangled work, one agent.', () => 'Three copies of the project, three agents.', (a, b) => `Passed: ${a} of 3. Sent back: ${b}.`, n => `Merged: ${n} of 3.`, () => 'Measured on three jobs: 4 checks out of 4, before and after.'],
+      dice: ["Before: two agents undo each other's work.", 'I give one goal, Agent Mesh splits it into parts.', 'Each agent works in its own isolated copy.', 'Automatic tests, then a review by another agent.', 'Approved parts are merged. The windmill turns.', 'The gain: same result, 92% lower cost, half the time.'],
+      st: [n => `Parts thrown away: ${n}.`, () => 'Independent parts: a team takes them.', () => 'Three copies of the project, three agents.', (a, b) => `Passed: ${a} of 3. Sent back: ${b}.`, n => `Merged: ${n} of 3.`, () => 'Measured on three jobs: 4 checks out of 4, before and after.'],
       fallo: 'Make a test fail', titolo: 'Same result, 92% lower cost', costo: 'Cost', tempo: 'Time', esito: 'Outcome', quattro: '4 of 4', sotto: 'checks, before and after', nota: 'Measured on a small benchmark', dietro: 'About 40 MCP tools, 90 merged pull requests, 3,041 tests passed', usd: v => '$' + v.toFixed(3),
     } : {
       cap: ['Prima', 'Piano', 'Copie', 'Prove', 'Unione', 'Guadagno'], parti: ['Base', 'Torre', 'Pale'], luoghi: ['Agent Mesh', 'Copie', 'Prove', 'Revisione', 'Progetto'],
-      dice: ["Prima: due agenti sullo stesso lavoro. Uno smonta ciò che fa l'altro.", 'Do un obiettivo. Agent Mesh lo divide e decide quanti agenti servono.', 'Ogni agente costruisce la sua parte in una copia isolata.', 'Ogni parte deve passare le prove. Poi la rivede un altro agente.', 'Le parti approvate si uniscono, una alla volta. Il mulino gira.', 'Il guadagno: stesso risultato, costo ridotto del 92%, metà del tempo.'],
-      st: [n => `Parti buttate: ${n}.`, () => 'Parti indipendenti, quindi una squadra. Se sono legate, un agente solo.', () => 'Tre copie del progetto, tre agenti.', (a, b) => `Superate: ${a} su 3. Rimandate indietro: ${b}.`, n => `Unite: ${n} su 3.`, () => 'Misurato su tre lavori: 4 verifiche su 4, prima e dopo.'],
+      dice: ['Prima: due agenti si smontano il lavoro a vicenda.', 'Do un obiettivo, Agent Mesh lo divide in parti.', 'Ogni agente lavora nella sua copia isolata.', 'Prove automatiche, poi la revisione di un altro agente.', 'Le parti approvate si uniscono. Il mulino gira.', 'Il guadagno: stesso risultato, costo ridotto del 92%, metà del tempo.'],
+      st: [n => `Parti buttate: ${n}.`, () => 'Parti indipendenti: lavora una squadra.', () => 'Tre copie del progetto, tre agenti.', (a, b) => `Superate: ${a} su 3. Rimandate indietro: ${b}.`, n => `Unite: ${n} su 3.`, () => 'Misurato su tre lavori: 4 verifiche su 4, prima e dopo.'],
       fallo: 'Fai fallire una prova', titolo: 'Stesso risultato, costo ridotto del 92%', costo: 'Costo', tempo: 'Tempo', esito: 'Esito', quattro: '4 su 4', sotto: 'verifiche, prima e dopo', nota: 'Misurato in un piccolo benchmark', dietro: 'Circa 40 strumenti MCP, 90 pull request unite, 3.041 test superati', usd: v => '$' + v.toFixed(3).replace('.', ','),
     };
     /* la camera segue il lavoro da sinistra a destra */
@@ -495,11 +495,11 @@ window.MODELLI = (T, strumenti) => {
   const nexus = () => {
     const g = new T.Group(), W = 82, H = 54, en = inglese();
     const TX = en ? {
-      dice: ['Before: ask a model for a number and it may make one up.', 'My step: the model only writes a plan. Source, measure, filter.', 'After: the engine checks the plan and does the maths on the data. A trick gets refused.', 'The gain: every number has a source, even across a million and a half rows.'],
+      dice: ['Before: a model on its own may make numbers up.', 'My step: the model only writes the plan.', 'After: the engine checks the plan and does the maths.', 'The gain: every number has a source, even across a million and a half rows.'],
       st: ['Three attempts, three different numbers.', 'The question becomes a plan. No number yet.', 'The engine did the maths, not the model. Test data.', 'Olist public data, loaded on one computer.'], no: 'Refused: the engine only accepts valid plans.', migliore: 'Best month?', tranello: 'Try a trick', titolo: 'Every number has a source',
       misure: [{ nome: 'Data loaded', cifra: '1.55 m', sotto: 'rows in 52 seconds' }, { nome: 'Checks', cifra: '1,089', sotto: 'tests passed' }, { nome: 'Sums left to the model', cifra: '0', sotto: 'the engine does them all' }], nota: 'Prototype, figures from project reports',
     } : {
-      dice: ['Prima: se chiedi un numero direttamente a un modello, può inventarlo.', 'Il mio intervento: il modello scrive solo un piano. Fonte, misura, filtro.', 'Dopo: il motore controlla il piano e fa il conto sui dati. Un tranello viene rifiutato.', 'Il guadagno: ogni numero ha una fonte, anche su un milione e mezzo di righe.'],
+      dice: ['Prima: un modello da solo può inventare i numeri.', 'Il mio intervento: il modello scrive solo il piano.', 'Dopo: il motore controlla il piano e fa il conto.', 'Il guadagno: ogni numero ha una fonte, anche su un milione e mezzo di righe.'],
       st: ['Tre tentativi, tre numeri diversi.', 'La domanda diventa un piano. Ancora nessun numero.', 'Il conto lo ha fatto il motore, non il modello. Dati di prova.', 'Dati pubblici Olist, caricati su un solo computer.'], no: 'Rifiutata: il motore accetta solo piani validi.', migliore: 'Mese migliore?', tranello: 'Prova un tranello', titolo: 'Ogni numero ha una fonte',
       misure: [{ nome: 'Dati caricati', cifra: '1,55 mln', sotto: 'di righe in 52 secondi' }, { nome: 'Controlli', cifra: '1.089', sotto: 'test superati' }, { nome: 'Conti affidati al modello', cifra: '0', sotto: 'li fa tutti il motore' }], nota: 'Prototipo, misure dai rapporti del progetto',
     };

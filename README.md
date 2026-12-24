@@ -4,7 +4,7 @@ Un CV normale su un foglio A4, che si comporta come un libro pop-up. All'apertur
 
 - **sollevare** una singola esperienza o un progetto e giocarci;
 - seguire la **storia di un report**: dal processo ai dati, al modello, alla pagina, fino alla decisione che cambia il processo;
-- vedere, per produzione, logistica e Nexus, la situazione di **prima**, l'**intervento**, il **dopo** e il **guadagno**, in meno di dieci secondi;
+- vedere, per produzione, logistica e Nexus, la situazione di **prima**, l'**intervento**, il **dopo** e il **guadagno**, in circa sei secondi;
 - seguire un lavoro di **Agent Mesh** dall'obiettivo al risultato: tre agenti costruiscono le parti di un mulino in copie isolate, le prove ne rimandano indietro una, un quarto agente le rivede e il mulino gira solo quando tutto è unito;
 - **incollare un annuncio**: tre aeroplanini cercano le prove e le righe giuste si staccano dal foglio, con l'elenco di ciò che manca;
 - **stampare** la versione evidenziata o copiarne il link;
@@ -59,7 +59,7 @@ Anche i guadagni di produzione e logistica sono **esempi simulati**, e la figura
 
 Il mulino di Agent Mesh è un'illustrazione, ma i passaggi sono quelli veri: il piano divide l'obiettivo e sceglie una squadra solo se le parti sono indipendenti, ogni agente lavora in una copia isolata, si unisce solo ciò che passa prove e revisione. Costo, tempo ed esito finali sono misurati.
 
-Le scene corrono a 1,4 volte i loro secondi: il valore è `SVELTO` in `foglio.js`.
+Le scene corrono a 1,9 volte i loro secondi: il valore è `SVELTO` in `foglio.js`.
 
 ## Materiali di altri
 

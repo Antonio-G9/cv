@@ -116,22 +116,22 @@
     if (!calmo || tempo < finoA) for (let r = dt * SVELTO; r > 0; r -= 0.07) v.modello.vivi(Math.min(r, 0.07), tempo); // a piccoli passi: su un dispositivo lento la storia dura lo stesso
   };
   let finoA = 0;
-  const SVELTO = 1.4; // quanto corrono le scene rispetto ai loro secondi
+  const SVELTO = 1.9; // quanto corrono le scene rispetto ai loro secondi
 
   const apri = async v => {
     if (stato === 'cerca' || stato === 'gira' || aperta === v) return; monta(v); v.modello.inizia?.(calmo); inPiedi(); azzeraOrbita(); fretta = 0; finoA = tempo + 12;
     const vecchia = aperta, eraTutto = stato === 'tutto'; aperta = v; stato = 'aperto'; mostraBarra(v.nome, v); radice.classList.add('scenico'); v.bottone.setAttribute('aria-expanded', 'true');
     if (vecchia) chiudiVoce(vecchia, 450); if (eraTutto) abbassa(400);
     const da0 = v.o; v.vano.style.height = '0px';
-    anima(vecchia ? 650 : 750, k => { if (aperta !== v) return; v.vano.style.height = Math.max(misto(0, altoVano(v), dolce(stringi(k * 1.7))), da0 * altoVano(v)) + 'px'; v.o = Math.max(da0, 0.001, stringi(k * 1.4 - 0.4)); });
-    await inquadra(miraVoce(v), vecchia ? 650 : 700);
+    anima(vecchia ? 480 : 560, k => { if (aperta !== v) return; v.vano.style.height = Math.max(misto(0, altoVano(v), dolce(stringi(k * 1.7))), da0 * altoVano(v)) + 'px'; v.o = Math.max(da0, 0.001, stringi(k * 1.4 - 0.4)); });
+    await inquadra(miraVoce(v), vecchia ? 480 : 540);
   };
   const altoVano = v => (v.modello?.fondo || ALTO) * v.vano.offsetWidth / 512 + 14;
   const chiudiVoce = (v, ms) => { const a = v.o, h = v.vano.offsetHeight; v.bottone.setAttribute('aria-expanded', 'false'); return anima(ms, k => { if (aperta === v) return; v.o = a * (1 - dolce(stringi(k * 1.5))); v.vano.style.height = h * (1 - dolce(k)) + 'px'; if (k === 1) { v.o = 0; v.modello?.riposa?.(); v.vano.style.height = ''; for (const s of v.vano.children) s.style.opacity = 0; } }); };
   const chiudi = async (fuoco = true) => {
     if (stato !== 'aperto' && stato !== 'tutto') return; const v = aperta; aperta = null; barra.hidden = true; stato = 'torna'; radice.classList.remove('scenico');
-    if (v) chiudiVoce(v, 600); else abbassa(700);
-    await inquadra(piatto, 700); if (stato === 'torna') stato = 'piano'; if (v && fuoco) v.bottone.focus({ preventScroll: true });
+    if (v) chiudiVoce(v, 480); else abbassa(560);
+    await inquadra(piatto, 560); if (stato === 'torna') stato = 'piano'; if (v && fuoco) v.bottone.focus({ preventScroll: true });
   };
 
   /* ---------- tutto in piedi: modelli, gradini, nome e colonna destra ---------- */
@@ -229,7 +229,7 @@
   /* ---------- apertura: un CV normale, poi tutto si alza e torna piatto ---------- */
   let intro = false;
   const finisciIntro = () => { if (!intro) return; intro = false; stato = 'tutto'; fretta = 2.2; chiudi(false).then(() => fretta = 0); };
-  const apertura = async () => { intro = true; await sollevaTutto(1300); if (intro) await pausa(innerWidth < 900 ? 1900 : 1100); if (intro) { finisciIntro(); fretta = 0; } };
+  const apertura = async () => { intro = true; await sollevaTutto(1100); if (intro) await pausa(innerWidth < 900 ? 1600 : 900); if (intro) { finisciIntro(); fretta = 0; } };
 
   for (const v of voci) { const b = document.createElement('button'); b.type = 'button'; b.className = 'solleva'; b.setAttribute('aria-expanded', 'false'); v.bottone = b; v.el.querySelector('.capo').append(b); v.vano = document.createElement('div'); v.vano.className = 'vano'; v.el.append(v.vano); b.onclick = () => apri(v); }
   $('#tutto').hidden = !resa; $('#apri-annuncio').hidden = false; slip.hidden = false; traduci(richiesta.get('lingua') === 'en' ? 'en' : 'it');
