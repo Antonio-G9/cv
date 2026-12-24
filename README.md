@@ -5,6 +5,7 @@ Un CV normale su un foglio A4, che si comporta come un libro pop-up. All'apertur
 - **sollevare** una singola esperienza o un progetto e giocarci;
 - seguire la **storia di un report**: dal processo ai dati, al modello, alla pagina, fino alla decisione che cambia il processo;
 - vedere, per produzione, logistica e Nexus, la situazione di **prima**, l'**intervento**, il **dopo** e il **guadagno**, in circa sei secondi;
+- scegliere una **richiesta** (un report, una mappa 3D, i terremoti, questo CV) e vederla costruire con lo stesso metodo: obiettivo, vincoli, prove, revisione, misura;
 - seguire un lavoro di **Agent Mesh** dall'obiettivo al risultato: tre agenti costruiscono le parti di un mulino in copie isolate, le prove ne rimandano indietro una, un quarto agente le rivede e il mulino gira solo quando tutto è unito;
 - **incollare un annuncio**: tre aeroplanini cercano le prove e le righe giuste si staccano dal foglio, con l'elenco di ciò che manca;
 - **stampare** la versione evidenziata o copiarne il link;
@@ -43,19 +44,18 @@ I progetti personali sono in repository privati: i documenti si possono vedere i
 
 | Numero | Fonte |
 |---|---|
-| 90 pull request unite in Agent Mesh, 46 in Nexus | GitHub, dicembre 2026 |
+| 90 pull request unite in Agent Mesh | GitHub, dicembre 2026 |
 | 3.041 test superati | Agent Mesh, piano di lavoro |
 | Circa 40 strumenti MCP | Agent Mesh, codice e registro delle prove |
 | Costo ridotto del 92% (da 0,802 a 0,062 dollari), tempo da 83 a 42 secondi, 4 verifiche su 4 | Agent Mesh, misure di costo e qualità: un benchmark piccolo, tre lavori, una prova per versione, stesso esito |
 | 1,55 milioni di righe in 52 secondi | Nexus, rapporto sul caricamento dei dati pubblici Olist: solo caricamento, su un computer |
-| «Quando basta un agente solo» (scena del livello agentico) | Agent Mesh, stesse misure, lavoro con parti molto legate fra loro |
 | Oltre 1.000 test (1.089) | Nexus, consegne |
 | Oltre 3.500 test (3.539) | Hybrid BI Map, rapporto dei test |
 | 2.575 terremoti nella scena | Catalogo INGV dal 2018 al 26 novembre 2026, esplosioni escluse, solo quelli dentro il riquadro mostrato |
 
 La scena di Power BI contiene un piccolo processo simulato: gli ordini arrivano ogni 8 minuti circa e una baia ne carica uno ogni 10, quindi si forma una coda. Il report calcola i suoi numeri da lì, sugli ultimi quattro passaggi di ogni fase, e cambia davvero quando si apre la seconda baia.
 
-Anche i guadagni di produzione e logistica sono **esempi simulati**, e la figura lo dice: non sono risultati di Kermes. In logistica i metri vengono dalla posizione delle scatole nella scena, prendendone una per viaggio oppure tre dello stesso cliente. In produzione vengono da otto ore simulate: 4 minuti per scatola, più 5-9 minuti ogni volta che manca un'informazione (40% dei casi prima, 8% dopo). Le domande di Nexus e la scena di Hybrid BI Map usano dati dimostrativi.
+Anche i guadagni di produzione e logistica sono **esempi simulati**, e la figura lo dice: non sono risultati di Kermes. In logistica i metri vengono dalla posizione delle scatole nella scena, prendendone una per viaggio oppure tre dello stesso cliente. In produzione vengono da otto ore simulate: 4 minuti per scatola, più 5-9 minuti ogni volta che manca un'informazione (40% dei casi prima, 8% dopo). Lo scontrino di Nexus e la scena di Hybrid BI Map usano dati dimostrativi.
 
 Il mulino di Agent Mesh è un'illustrazione, ma i passaggi sono quelli veri: il piano divide l'obiettivo e sceglie una squadra solo se le parti sono indipendenti, ogni agente lavora in una copia isolata, si unisce solo ciò che passa prove e revisione. Costo, tempo ed esito finali sono misurati.
 

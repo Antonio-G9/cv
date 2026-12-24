@@ -135,14 +135,14 @@ aside p{color:var(--grigio)}
  canvas,#presa,#nomi,#comandi,#annuncio,#barra,.solleva,.vano,.lettera{display:none!important}
  .scena{padding:0;background:none;perspective:none!important}
  .foglio{width:210mm;min-height:0;height:296.5mm;overflow:hidden;padding:11mm 13mm 0;box-shadow:none;transform:none!important}
- body{font-size:9.7pt;line-height:1.4}
+ body{font-size:9.5pt;line-height:1.35}
  h1{font-size:34pt}.ruolo{font-size:13pt;margin-top:4pt}.recapiti{margin-top:4pt}
  h2{font-size:12.8pt}h3,aside h3{font-size:9.9pt}.capo h3{font-size:10.7pt}
- .profilo,.colonne{margin-top:11pt}.profilo p+p{margin-top:3.5pt}
+ .profilo,.colonne{margin-top:9pt}.profilo p+p{margin-top:3pt}
  .solo-stampa{display:block}.recapiti a{text-decoration:none}.recapiti a[href*=linkedin]{font-size:0}.recapiti a[href*=linkedin]::after{content:"linkedin.com/in/antonio-granata-36bb1b2aa";font-size:9.7pt}
  .recapiti{gap:0 12pt}
  .colonne{grid-template-columns:114mm 1fr;gap:9mm}
- .corpo section+section,aside section+section{margin-top:11pt}.corpo .voce{margin-top:6.8pt}
+ .corpo section+section,aside section+section{margin-top:9pt}.corpo .voce{margin-top:5.6pt}
  aside .riga{font-size:9.3pt;line-height:1.34;margin-top:4.4pt}aside section+section{margin-top:11pt!important}
  .riga.su,.riga.su::before{transform:none!important}.riga.su::before{display:none}
  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
